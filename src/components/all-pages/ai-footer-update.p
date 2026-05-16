@@ -1,0 +1,2 @@
+Look at the example of html in 'src/components/all-pages/page-1/example-data/index.html'. 
+Your task is update this file 'src/components/all-footer/footer-1/data.ts', 'src/components/all-footer/footer-1/MutationFooter.tsx', 'src/components/all-footer/footer-1/QueryFooter.tsx' just like the demo html. You have to only work with Footer. and remember You have to copy 100% design as same as demo. Do not change any thing. And You have to update default data in 'src/components/default-data.ts', Website name is "LAND-VAN-VLOEREN"

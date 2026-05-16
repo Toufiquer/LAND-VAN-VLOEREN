@@ -1,0 +1,2 @@
+Look at the example of html in 'src/components/all-pages/page-1/example-data/index.html'. 
+Your task is update this file 'src/components/MenuWithSession.tsx', 'src/components/MenuClient.tsx' same as demo. Do not change any thing. And also remember You have to copy 100% design as same as demo. Do not change any thing. and you find the model inside 'src/app/api/menu-editor/model.ts', and 'src/app/api/brand-settings/model.ts'. Do not change (both Modal) any thing.

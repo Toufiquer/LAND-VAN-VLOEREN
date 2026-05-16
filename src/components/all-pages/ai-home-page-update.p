@@ -1,0 +1,2 @@
+Look at the example of html in 'src/components/all-pages/page-1/example-data/index.html'. 
+Your task is update this file 'src/components/all-pages/page-1/data.ts', 'src/components/all-pages/page-1/Mutation.tsx', 'src/components/all-pages/page-1/Query.tsx just like the demo html. And do not copy Menu and Footer. and remember You have to copy 100% design as same as demo. Do not change any thing.
