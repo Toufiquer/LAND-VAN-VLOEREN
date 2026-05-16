@@ -120,16 +120,16 @@ export async function generateMetadata() {
   const homePage = pages.find(p => p.path === '/');
 
   if (!homePage) {
-    return { title: 'Home' };
+    return { title: 'Startpagina' };
   }
 
   return {
     title: homePage.pageName,
-    description: homePage.description || 'Welcome to our website',
+    description: homePage.description || 'Welkom op onze website',
   };
 }
 
-export default async function HomePage() {
+export default async function StartpaginaPage() {
   const pages = await getCachedAllPages();
 
   const homePage = pages.find(p => p.path === '/');
@@ -144,8 +144,8 @@ export default async function HomePage() {
     <main className="min-h-screen w-full bg-slate-950  ">
       {items.length === 0 ? (
         <div className="min-h-[50vh] flex flex-col items-center justify-center text-slate-500 space-y-4">
-          <p className="text-lg font-medium">Home Page Found</p>
-          <p className="text-sm">But it has no content configured yet.</p>
+          <p className="text-lg font-medium">Startpagina gevonden</p>
+          <p className="text-sm">Maar er is nog geen inhoud ingesteld.</p>
         </div>
       ) : (
         <div className="w-full flex flex-col">

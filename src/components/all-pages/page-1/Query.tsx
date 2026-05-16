@@ -97,7 +97,8 @@ const QueryPage1 = ({ data }: Section1Props) => {
         const target = Number(element.dataset.target || 0);
         const duration = 2000;
         const step = target / (duration / 16);
-        let current = 0;
+        let current = target > 0 ? Math.max(1, Math.floor(target * 0.12)) : 0;
+        element.textContent = String(current);
         const timer = window.setInterval(() => {
           current += step;
           if (current >= target) {
@@ -190,7 +191,7 @@ const QueryPage1 = ({ data }: Section1Props) => {
         className={`scroll-top ${showScrollTop ? 'visible' : ''}`}
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        aria-label="Scroll to top"
+        aria-label="Naar boven scrollen"
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M18 15l-6-6-6 6" />
@@ -199,14 +200,14 @@ const QueryPage1 = ({ data }: Section1Props) => {
 
       <div className={`modal ${isModalOpen ? 'open' : ''}`} onClick={() => setIsModalOpen(false)}>
         <div className="modal-content" onClick={event => event.stopPropagation()}>
-          <button className="modal-close" type="button" onClick={() => setIsModalOpen(false)} aria-label="Close video">
+          <button className="modal-close" type="button" onClick={() => setIsModalOpen(false)} aria-label="Video sluiten">
             x
           </button>
           <iframe
             src={isModalOpen ? 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1' : ''}
             allow="autoplay; encrypted-media"
             allowFullScreen
-            title="Flooring video"
+            title="Vloervideo"
           />
         </div>
       </div>

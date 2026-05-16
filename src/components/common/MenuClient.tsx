@@ -102,7 +102,7 @@ const MobileMenuItem = ({
           <button
             type="button"
             className={`mobile-toggle ${isOpen ? 'open' : ''}`}
-            aria-label={`Toggle ${item.name} submenu`}
+            aria-label={`Open/sluit ${item.name} submenu`}
             onClick={() => setOpenKey(isOpen ? null : key)}
           >
             &#8964;
@@ -234,9 +234,13 @@ const MenuClient: React.FC<MenuClientProps> = ({ initialBrandConfig, initialMenu
           flex-shrink: 0;
         }
         .logo img {
-          height: 42px;
+          height:120px;
           width: auto;
           display: block;
+          transition: transform var(--transition);
+        }
+        .logo:hover img {
+          transform: scale(1.04);
         }
         .desktop-nav {
           flex: 1;
@@ -435,7 +439,7 @@ const MenuClient: React.FC<MenuClientProps> = ({ initialBrandConfig, initialMenu
           flex-shrink: 0;
         }
         .mobile-menu-header img {
-          height: 32px;
+          height: 40px;
           width: auto;
           display: block;
         }
@@ -603,44 +607,44 @@ const MenuClient: React.FC<MenuClientProps> = ({ initialBrandConfig, initialMenu
       `}</style>
 
       <a className="skip-link" href="#content">
-        Skip to content
+        Ga naar inhoud
       </a>
       <a className="skip-link" href="#footer">
-        Skip to footer
+        Ga naar footer
       </a>
 
       <div className={`mobile-menu-overlay ${isOpen ? 'open' : ''}`} id="menuOverlay" onClick={closeMenu}></div>
 
-      <div className={`mobile-menu ${isOpen ? 'open' : ''}`} id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation menu">
+      <div className={`mobile-menu ${isOpen ? 'open' : ''}`} id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigatiemenu">
         <div className="mobile-menu-header">
           <Image height={400} width={400} src={inverseLogoUrl} alt={brandConfig.brandName || 'LAND-VAN-VLOEREN'} />
-          <button className="mobile-close" id="mobileCloseBtn" aria-label="Close menu" onClick={closeMenu}>
+          <button className="mobile-close" id="mobileCloseBtn" aria-label="Menu sluiten" onClick={closeMenu}>
             x
           </button>
         </div>
 
-        <nav className="mobile-nav" aria-label="Mobile navigation">
+        <nav className="mobile-nav" aria-label="Mobiele navigatie">
           {initialMenuItems.map(item => (
             <MobileMenuItem key={item._id || item.id} item={item} pathname={pathname} openKey={openKey} setOpenKey={setOpenKey} onNavigate={closeMenu} />
           ))}
         </nav>
 
         <div className="mobile-menu-footer">
-          <div className="mobile-cart-btn" role="button" tabIndex={0} aria-label="View cart, 0 items">
+          <div className="mobile-cart-btn" role="button" tabIndex={0} aria-label="Bekijk winkelwagen, 0 artikelen">
             <CartIcon />
-            <span>0 items - $0.00</span>
+            <span>0 artikelen - €0,00</span>
             <span className="mobile-cart-count">0</span>
           </div>
           <Link href="/contact" className="mobile-talk-btn" onClick={closeMenu}>
-            Let&apos;s Talk
+            Neem contact op
           </Link>
         </div>
       </div>
 
-      <header id="header">
+      <header id="header" className="overflow-hidden">
         <div className="header-inner">
           <Link href="/" className="logo">
-            <Image height={400} width={400} src={logoUrl} alt={brandConfig.brandName || 'LAND-VAN-VLOEREN'} />
+            <Image height={600} width={600} src={logoUrl} alt={brandConfig.brandName || 'LAND-VAN-VLOEREN'} />
           </Link>
 
           <nav className="desktop-nav">
@@ -660,17 +664,17 @@ const MenuClient: React.FC<MenuClientProps> = ({ initialBrandConfig, initialMenu
           <div className="header-actions">
             <div className="cart-btn">
               <CartIcon />
-              <span>0 items</span>
+              <span>0 artikelen</span>
               <div className="cart-count">0</div>
             </div>
             <Link href="/contact" className="btn-talk">
-              Let&apos;s Talk
+              Neem contact op
             </Link>
             <button
               type="button"
               className="hamburger"
               id="hamburgerBtn"
-              aria-label="Open menu"
+              aria-label="Menu openen"
               aria-expanded={isOpen}
               aria-controls="mobileMenu"
               onClick={() => setIsOpen(true)}

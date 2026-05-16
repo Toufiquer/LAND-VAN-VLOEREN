@@ -290,17 +290,17 @@ const QueryFooter1 = ({ data }: QueryFooter1Props) => {
             </div>
 
             <div className="footer-col">
-              <h5>Quick Links</h5>
+              <h5>Snelle links</h5>
               <FooterLinks links={settings.quickLinks} />
             </div>
 
             <div className="footer-col">
-              <h5>Services</h5>
+              <h5>Diensten</h5>
               <FooterLinks links={settings.serviceLinks} />
             </div>
 
             <div className="footer-col">
-              <h5>Contact Us</h5>
+              <h5>Contact</h5>
               <div className="footer-contact">
                 <div className="contact-item">
                   <LocationIcon />
@@ -324,7 +324,7 @@ const QueryFooter1 = ({ data }: QueryFooter1Props) => {
         <div className="lvv-container">
           <div className="footer-bottom-inner">
             <p>
-              © 2026 {settings.copyrightText} Powered by{' '}
+              © 2026 {settings.copyrightText} Gemaakt door{' '}
               <Link href={settings.designerLink || '#'} target="_blank" rel="noopener">
                 {settings.designerName}
               </Link>

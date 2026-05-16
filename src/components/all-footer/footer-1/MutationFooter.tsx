@@ -84,28 +84,28 @@ export interface IFooter1Data {
 
 const defaultDataFooter1: IFooter1Data = {
   brandName: 'LAND-VAN-VLOEREN',
-  tagline: 'We are a premium flooring company with over 18 years of experience delivering beautiful, durable, and sustainable flooring solutions.',
+  tagline: 'Wij zijn een premium vloerenbedrijf met meer dan 18 jaar ervaring in mooie, duurzame en milieubewuste vloeroplossingen.',
   logoUrl: 'https://cobble.themerex.net/wp-content/uploads/2023/08/logo-brown-inverse.png',
-  logoWidth: 140,
+  logoWidth: 160,
   contactInfo: { address: '123 Wood Street, Floor City, CA 90210', phone: '+1 (800) 555-0199', email: 'info@website.com' },
   quickLinks: [
-    { id: 1, title: 'Home', link: '#' },
-    { id: 2, title: 'About Us', link: '#' },
-    { id: 3, title: 'Our Services', link: '#' },
+    { id: 1, title: 'Startpagina', link: '#' },
+    { id: 2, title: 'Over ons', link: '#' },
+    { id: 3, title: 'Onze diensten', link: '#' },
     { id: 4, title: 'Portfolio', link: '#' },
     { id: 5, title: 'Blog', link: '#' },
-    { id: 6, title: 'Shop', link: '#' },
+    { id: 6, title: 'Winkel', link: '#' },
   ],
   serviceLinks: [
-    { id: 1, title: 'Hardwood Flooring', link: '#' },
-    { id: 2, title: 'Parquet Flooring', link: '#' },
-    { id: 3, title: 'Laminate Flooring', link: '#' },
-    { id: 4, title: 'Tile Installation', link: '#' },
-    { id: 5, title: 'Floor Refinishing', link: '#' },
+    { id: 1, title: 'Hardhouten vloeren', link: '#' },
+    { id: 2, title: 'Parketvloeren', link: '#' },
+    { id: 3, title: 'Laminaatvloeren', link: '#' },
+    { id: 4, title: 'Tegels plaatsen', link: '#' },
+    { id: 5, title: 'Vloer renovatie', link: '#' },
   ],
   footerNavLinks: [
-    { id: 1, title: 'Privacy Policy', link: '#' },
-    { id: 2, title: 'Terms of Service', link: '#' },
+    { id: 1, title: 'Privacybeleid', link: '#' },
+    { id: 2, title: 'Servicevoorwaarden', link: '#' },
     { id: 3, title: 'Sitemap', link: '#' },
   ],
   socialLinks: [
@@ -114,7 +114,7 @@ const defaultDataFooter1: IFooter1Data = {
     { id: 3, platform: 'Dribbble', link: '#' },
     { id: 4, platform: 'Instagram', link: '#' },
   ],
-  copyrightText: 'LAND-VAN-VLOEREN. All rights reserved.',
+  copyrightText: 'LAND-VAN-VLOEREN. Alle rechten voorbehouden.',
   designerName: 'ThemeRex',
   designerLink: 'https://themerex.net/',
 };
@@ -455,7 +455,7 @@ const MutationFooter1 = ({ data, onSave }: MutationFooter1Props) => {
               <div className="flex items-center justify-between mb-6 relative z-10">
                 <div className="flex items-center gap-2 text-indigo-400 uppercase text-xs font-bold tracking-widest">
                   <Globe size={14} />
-                  <span>Quick Links</span>
+                  <span>Snelle links</span>
                 </div>
                 <button onClick={addQuickLink} className={styles.addButton}>
                   <Plus size={14} /> Add Link
@@ -519,7 +519,7 @@ const MutationFooter1 = ({ data, onSave }: MutationFooter1Props) => {
               <div className="flex items-center justify-between mb-6 relative z-10">
                 <div className="flex items-center gap-2 text-indigo-400 uppercase text-xs font-bold tracking-widest">
                   <LayoutTemplate size={14} />
-                  <span>Services</span>
+                  <span>Diensten</span>
                 </div>
                 <button onClick={addServiceLink} className={styles.addButton}>
                   <Plus size={14} /> Add Service
