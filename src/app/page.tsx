@@ -14,8 +14,12 @@ import { PageContent } from '@/app/dashboard/admin/page-builder/utils';
 import { AllForms, AllFormsKeys } from '@/components/all-form/all-form-index/all-form';
 import { AllSections, AllSectionsKeys } from '@/components/all-section/all-section-index/all-sections';
 import { AllPages, AllPagesKeys } from '@/components/all-pages/all-page-index/all-page';
+import FloatingWhatsAppButton from '@/components/common/FloatingWhatsAppButton';
 
 import { getAllPages } from './api/page-builder/v1/controller';
+import { getWhatsAppSettings } from './api/whatsapp-settings/controller';
+
+export const dynamic = 'force-dynamic';
 
 interface PageApiResponse {
   data: {
@@ -56,6 +60,15 @@ const getCachedAllPages = cache(async (): Promise<NormalizedPage[]> => {
   } catch (error) {
     console.error('Error fetching pages:', error);
     return [];
+  }
+});
+
+const getCachedWhatsAppSettings = cache(async () => {
+  try {
+    return await getWhatsAppSettings();
+  } catch (error) {
+    console.error('Error fetching WhatsApp settings:', error);
+    return null;
   }
 });
 
@@ -131,6 +144,7 @@ export async function generateMetadata() {
 
 export default async function StartpaginaPage() {
   const pages = await getCachedAllPages();
+  const whatsAppSettings = await getCachedWhatsAppSettings();
 
   const homePage = pages.find(p => p.path === '/');
 
@@ -154,6 +168,7 @@ export default async function StartpaginaPage() {
           ))}
         </div>
       )}
+      <FloatingWhatsAppButton settings={whatsAppSettings} />
     </main>
   );
 }

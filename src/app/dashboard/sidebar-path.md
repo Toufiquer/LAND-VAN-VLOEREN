@@ -23,6 +23,9 @@
 => Menu Editor
 -> /dashboard/admin/menu-editor
 
+=> WhatsApp Editor
+-> /dashboard/admin/whatsapp-editor
+
 => Role
 -> /dashboard/admin/role
 
