@@ -47,7 +47,7 @@ export interface IFooter1Data {
 
 export const defaultDataFooter1: IFooter1Data = {
   brandName: 'LAND-VAN-VLOEREN',
-  logoUrl: 'https://cobble.themerex.net/wp-content/uploads/2023/08/logo-brown-inverse.png',
+  logoUrl: '',
   logoWidth: 160,
   tagline: 'Wij zijn een premium vloerenbedrijf met meer dan 18 jaar ervaring in mooie, duurzame en milieubewuste vloeroplossingen.',
   quickLinks: [

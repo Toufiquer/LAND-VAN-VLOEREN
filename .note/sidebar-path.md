@@ -14,6 +14,15 @@
 => Access
 -> /dashboard/admin/access
 
+=> Users
+-> /dashboard/admin/users
+
+=> Role
+-> /dashboard/admin/role
+
+=> Sidebar
+-> /dashboard/admin/sidebar
+
 => Footer Editor
 -> /dashboard/admin/footer-editor
 
@@ -22,15 +31,6 @@
 
 => Menu Editor
 -> /dashboard/admin/menu-editor
-
-=> Role
--> /dashboard/admin/role
-
-=> Sidebar
--> /dashboard/admin/sidebar
-
-=> Users
--> /dashboard/admin/users
 
 => Page Builder
 -> /dashboard/admin/page-builder
