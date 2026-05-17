@@ -200,6 +200,7 @@ const FooterManager = () => {
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [isEditContentOpen, setIsEditContentOpen] = useState(false);
+  const [isRevalidatingHome, setIsRevalidatingHome] = useState(false);
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -338,6 +339,35 @@ const FooterManager = () => {
     }
   };
 
+  const handleUpdateHomePage = async () => {
+    const secret = process.env.NEXT_PUBLIC_REVALIDATION_SECRET;
+
+    if (!secret) {
+      toast.error('Revalidation secret is missing.');
+      return;
+    }
+
+    try {
+      setIsRevalidatingHome(true);
+      const response = await fetch('/api/revalidate-home', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ secret }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result?.message || 'Failed to update home page.');
+      }
+
+      toast.success(result?.message || 'Home page updated.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to update home page.');
+    } finally {
+      setIsRevalidatingHome(false);
+    }
+  };
+
   const handleListToggle = async (footer: FooterItem) => {
     const newState = !footer?.isEnabled;
     try {
@@ -411,6 +441,9 @@ const FooterManager = () => {
           <div className="flex items-center gap-3 w-full md:w-auto justify-end">
             <Button onClick={() => refetch()} variant="outlineGlassy" className="p-3" disabled={isLoading}>
               <RefreshCcw size={16} className={cn(isLoading && 'animate-spin')} />
+            </Button>
+            <Button onClick={handleUpdateHomePage} variant="outlineGlassy" className="h-10 px-6" loading={isRevalidatingHome}>
+              <RefreshCcw size={16} className="mr-2" /> Update Home Page
             </Button>
             <Button onClick={handleOpenAdd} variant="primary" className="h-10 px-6">
               <Plus size={16} className="mr-2" /> New Configuration

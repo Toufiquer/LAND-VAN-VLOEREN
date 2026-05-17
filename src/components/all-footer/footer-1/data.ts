@@ -82,6 +82,6 @@ export const defaultDataFooter1: IFooter1Data = {
     { id: 4, platform: 'Instagram', link: '#' },
   ],
   copyrightText: 'LAND-VAN-VLOEREN. Alle rechten voorbehouden.',
-  designerName: 'ThemeRex',
-  designerLink: 'https://themerex.net/',
+  designerName: 'TecBuzz',
+  designerLink: 'https://tecbuzz.bd/',
 };

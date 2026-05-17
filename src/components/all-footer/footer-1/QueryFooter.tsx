@@ -96,7 +96,7 @@ const SocialIcon = ({ platform }: { platform: string }) => {
 };
 
 const FooterLinks = ({ links }: { links: QuickLink[] }) => (
-  <div className="footer-links">
+  <div className="footer-links flex flex-col gap-2">
     {links.map(link => (
       <Link key={link.id} href={link.link}>
         {link.title}
@@ -276,7 +276,7 @@ const QueryFooter1 = ({ data }: QueryFooter1Props) => {
                   width={settings.logoWidth}
                   height={38}
                   unoptimized
-                  style={{ width: `${settings.logoWidth}px`, height: '38px' }}
+                  style={{ width: `${settings.logoWidth}px`, height: '80px' }}
                 />
               )}
               <p>{settings.tagline}</p>

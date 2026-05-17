@@ -11,9 +11,1635 @@ export interface Section1Props {
 
 export type ISection1Data = Page1CobbleData;
 
+const page1Styles = `.page1-tecbuzz-tobble *,
+.page1-tecbuzz-tobble *::before,
+.page1-tecbuzz-tobble *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.page1-tecbuzz-tobble {
+  scroll-behavior: smooth;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #333;
+  background: #fff;
+  overflow-x: hidden;
+}
+.page1-tecbuzz-tobble img {
+  max-width: 100%;
+  display: block;
+}
+.page1-tecbuzz-tobble a {
+  text-decoration: none;
+  color: inherit;
+}
+.page1-tecbuzz-tobble ul {
+  list-style: none;
+}
+
+.page1-tecbuzz-tobble {
+  --brown: #8b6914;
+  --brown-dark: #6b4f0e;
+  --brown-light: #c4933f;
+  --cream: #f8f3ec;
+  --dark: #1a1a1a;
+  --gray: #666;
+  --light-gray: #f5f5f5;
+  --border: #e8e0d5;
+  --white: #ffffff;
+  --transition: 0.3s ease;
+  --radius: 4px;
+}
+
+.page1-tecbuzz-tobble .btn-talk {
+  background: var(--brown);
+  color: #fff;
+  padding: 11px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+.page1-tecbuzz-tobble .btn-talk:hover {
+  background: var(--brown-dark);
+  transform: translateY(-1px);
+}
+
+.page1-tecbuzz-tobble .hero {
+  position: relative;
+  height: 700px;
+  overflow: hidden;
+  background: #1a1409;
+}
+.page1-tecbuzz-tobble .slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.page1-tecbuzz-tobble .slide.active {
+  opacity: 1;
+}
+.page1-tecbuzz-tobble .slide-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.55);
+  transform: scale(1.05);
+  transition: transform 8s ease;
+}
+.page1-tecbuzz-tobble .slide.active .slide-bg {
+  transform: scale(1);
+}
+.page1-tecbuzz-tobble .slide-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 80px;
+  max-width: 780px;
+}
+.page1-tecbuzz-tobble .slide-tag {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brown-light);
+  margin-bottom: 16px;
+}
+.page1-tecbuzz-tobble .slide-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+.page1-tecbuzz-tobble .slide-title em {
+  color: var(--brown-light);
+  font-style: normal;
+}
+.page1-tecbuzz-tobble .slide-desc {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 36px;
+}
+.page1-tecbuzz-tobble .slide-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--brown);
+  color: #fff;
+  padding: 15px 32px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  transition:
+    background var(--transition),
+    transform var(--transition);
+  width: fit-content;
+}
+.page1-tecbuzz-tobble .slide-btn:hover {
+  background: var(--brown-dark);
+  transform: translateY(-2px);
+}
+.page1-tecbuzz-tobble .slide-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.page1-tecbuzz-tobble .slider-dots {
+  position: absolute;
+  bottom: 32px;
+  left: 80px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+.page1-tecbuzz-tobble .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+}
+.page1-tecbuzz-tobble .dot.active {
+  background: var(--brown-light);
+  width: 28px;
+  border-radius: 5px;
+}
+.page1-tecbuzz-tobble .slider-arrows {
+  position: absolute;
+  bottom: 24px;
+  right: 60px;
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+.page1-tecbuzz-tobble .arrow {
+  width: 46px;
+  height: 46px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+.page1-tecbuzz-tobble .arrow:hover {
+  background: var(--brown);
+  border-color: var(--brown);
+}
+
+      .page1-tecbuzz-tobble .container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+.page1-tecbuzz-tobble .section-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brown);
+  margin-bottom: 14px;
+  display: block;
+}
+.page1-tecbuzz-tobble .section-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.2;
+  margin-bottom: 24px;
+}
+.page1-tecbuzz-tobble .section-subtitle {
+  font-size: 16px;
+  color: var(--gray);
+  max-width: 560px;
+  line-height: 1.7;
+}
+.page1-tecbuzz-tobble .divider {
+  width: 50px;
+  height: 3px;
+  background: var(--brown);
+  margin: 20px 0;
+}
+
+.page1-tecbuzz-tobble .services-section {
+  background: var(--white);
+  padding: 80px 0;
+}
+.page1-tecbuzz-tobble .services-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  align-items: center;
+}
+.page1-tecbuzz-tobble .services-left {
+  padding-right: 80px;
+}
+.page1-tecbuzz-tobble .services-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+}
+.page1-tecbuzz-tobble .service-card {
+  background: var(--white);
+  padding: 36px 32px;
+  position: relative;
+  transition: background var(--transition);
+}
+.page1-tecbuzz-tobble .service-card:hover {
+  background: var(--cream);
+}
+.page1-tecbuzz-tobble .service-icon {
+  width: 52px;
+  height: 52px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  transition: background var(--transition);
+}
+.page1-tecbuzz-tobble .service-card:hover .service-icon {
+  background: var(--brown);
+}
+.page1-tecbuzz-tobble .service-card:hover .service-icon svg {
+  color: #fff;
+}
+.page1-tecbuzz-tobble .service-icon svg {
+  width: 24px;
+  height: 24px;
+  color: var(--brown);
+  transition: color var(--transition);
+}
+.page1-tecbuzz-tobble .service-card h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+.page1-tecbuzz-tobble .service-card h4 a {
+  transition: color var(--transition);
+}
+.page1-tecbuzz-tobble .service-card h4 a:hover {
+  color: var(--brown);
+}
+.page1-tecbuzz-tobble .service-card p {
+  font-size: 14px;
+  color: var(--gray);
+  line-height: 1.7;
+}
+.page1-tecbuzz-tobble .service-card .card-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown);
+  letter-spacing: 0.04em;
+  transition: gap var(--transition);
+}
+.page1-tecbuzz-tobble .service-card .card-link::after {
+  content: ' →';
+}
+
+.page1-tecbuzz-tobble .wood-section {
+  background: var(--cream);
+  padding: 0;
+}
+.page1-tecbuzz-tobble .wood-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+}
+.page1-tecbuzz-tobble .wood-image {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.page1-tecbuzz-tobble .wood-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.page1-tecbuzz-tobble .wood-image:hover img {
+  transform: scale(1.04);
+}
+.page1-tecbuzz-tobble .play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px;
+  height: 72px;
+  background: var(--brown);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  box-shadow: 0 0 0 12px rgba(139, 105, 20, 0.2);
+}
+.page1-tecbuzz-tobble .play-btn:hover {
+  background: var(--dark);
+  box-shadow: 0 0 0 18px rgba(26, 26, 26, 0.15);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+.page1-tecbuzz-tobble .play-btn svg {
+  width: 28px;
+  height: 28px;
+  color: #fff;
+  margin-left: 4px;
+}
+.page1-tecbuzz-tobble .wood-content {
+  padding: 80px 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.page1-tecbuzz-tobble .wood-content ul {
+  margin: 24px 0 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.page1-tecbuzz-tobble .wood-content ul li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--dark);
+}
+.page1-tecbuzz-tobble .wood-content ul li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--brown);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.page1-tecbuzz-tobble .btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--brown);
+  color: var(--brown);
+  padding: 13px 28px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  width: fit-content;
+  transition: all var(--transition);
+}
+.page1-tecbuzz-tobble .btn-outline:hover {
+  background: var(--brown);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.page1-tecbuzz-tobble .stats-section {
+  background: var(--dark);
+  padding: 60px 0;
+}
+.page1-tecbuzz-tobble .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.page1-tecbuzz-tobble .stat-item {
+  background: var(--dark);
+  padding: 40px 20px;
+  text-align: center;
+}
+.page1-tecbuzz-tobble .stat-number {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 700;
+  color: var(--brown-light);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.page1-tecbuzz-tobble .stat-label {
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.page1-tecbuzz-tobble .portfolio-section {
+  background: var(--white);
+  padding: 96px 0;
+}
+.page1-tecbuzz-tobble .portfolio-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+.page1-tecbuzz-tobble .portfolio-filters {
+  display: flex;
+  gap: 6px;
+}
+.page1-tecbuzz-tobble .filter-btn {
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: transparent;
+  color: var(--gray);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.page1-tecbuzz-tobble .filter-btn:hover,
+.page1-tecbuzz-tobble .filter-btn.active {
+  background: var(--brown);
+  border-color: var(--brown);
+  color: #fff;
+}
+.page1-tecbuzz-tobble .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.page1-tecbuzz-tobble .portfolio-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: 4/3;
+  cursor: pointer;
+}
+.page1-tecbuzz-tobble .portfolio-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.page1-tecbuzz-tobble .portfolio-item:hover img {
+  transform: scale(1.07);
+}
+.page1-tecbuzz-tobble .portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26, 20, 8, 0.85) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity var(--transition);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px;
+}
+.page1-tecbuzz-tobble .portfolio-item:hover .portfolio-overlay {
+  opacity: 1;
+}
+.page1-tecbuzz-tobble .portfolio-cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--brown-light);
+  margin-bottom: 6px;
+}
+.page1-tecbuzz-tobble .portfolio-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+.page1-tecbuzz-tobble .portfolio-link {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  background: var(--brown);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: all var(--transition);
+}
+.page1-tecbuzz-tobble .portfolio-item:hover .portfolio-link {
+  opacity: 1;
+  transform: scale(1);
+}
+.page1-tecbuzz-tobble .portfolio-link svg {
+  width: 14px;
+  height: 14px;
+  color: #fff;
+}
+
+.page1-tecbuzz-tobble .clients-section {
+  background: var(--light-gray);
+  padding: 50px 0;
+  overflow: hidden;
+}
+.page1-tecbuzz-tobble .clients-track {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  animation: marquee 22s linear infinite;
+  width: max-content;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.page1-tecbuzz-tobble .client-logo {
+  height: 44px;
+  width: auto;
+  filter: grayscale(100%) opacity(0.5);
+  transition: filter var(--transition);
+  flex-shrink: 0;
+}
+.page1-tecbuzz-tobble .client-logo:hover {
+  filter: grayscale(0%) opacity(1);
+}
+
+.page1-tecbuzz-tobble .quality-section {
+  background: var(--white);
+  padding: 96px 0;
+}
+.page1-tecbuzz-tobble .quality-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+.page1-tecbuzz-tobble .quality-images {
+  position: relative;
+  height: 520px;
+}
+.page1-tecbuzz-tobble .q-img-1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72%;
+  height: 72%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 12px 12px 40px rgba(0, 0, 0, 0.12);
+  z-index: 2;
+}
+.page1-tecbuzz-tobble .q-img-2 {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 60%;
+  height: 60%;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: 12px 12px 40px rgba(0, 0, 0, 0.12);
+  z-index: 3;
+}
+.page1-tecbuzz-tobble .experience-badge {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  background: var(--brown);
+  color: #fff;
+  padding: 20px 28px;
+  border-radius: var(--radius);
+  z-index: 4;
+  box-shadow: 0 8px 24px rgba(139, 105, 20, 0.35);
+}
+.page1-tecbuzz-tobble .experience-badge .num {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1;
+}
+.page1-tecbuzz-tobble .experience-badge .txt {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 4px;
+}
+.page1-tecbuzz-tobble .quality-content {
+  padding-left: 20px;
+}
+.page1-tecbuzz-tobble .quality-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 36px 0;
+}
+.page1-tecbuzz-tobble .qf-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.page1-tecbuzz-tobble .qf-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--cream);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.page1-tecbuzz-tobble .qf-icon svg {
+  width: 20px;
+  height: 20px;
+  color: var(--brown);
+}
+.page1-tecbuzz-tobble .qf-text h5 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+.page1-tecbuzz-tobble .qf-text p {
+  font-size: 13px;
+  color: var(--gray);
+  line-height: 1.6;
+}
+.page1-tecbuzz-tobble .quality-desc {
+  font-size: 15px;
+  color: var(--gray);
+  line-height: 1.8;
+}
+
+.page1-tecbuzz-tobble .blog-section {
+  background: var(--cream);
+  padding: 96px 0;
+}
+.page1-tecbuzz-tobble .blog-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+}
+.page1-tecbuzz-tobble .btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--brown);
+  transition: gap var(--transition);
+}
+.page1-tecbuzz-tobble .btn-link:hover {
+  gap: 14px;
+}
+.page1-tecbuzz-tobble .btn-link::after {
+  content: '→';
+}
+.page1-tecbuzz-tobble .blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.page1-tecbuzz-tobble .blog-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+.page1-tecbuzz-tobble .blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+.page1-tecbuzz-tobble .blog-card-img {
+  overflow: hidden;
+  aspect-ratio: 16/10;
+}
+.page1-tecbuzz-tobble .blog-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.page1-tecbuzz-tobble .blog-card:hover .blog-card-img img {
+  transform: scale(1.06);
+}
+.page1-tecbuzz-tobble .blog-card-body {
+  padding: 28px;
+}
+.page1-tecbuzz-tobble .blog-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--gray);
+}
+.page1-tecbuzz-tobble .blog-meta .cat {
+  background: var(--cream);
+  color: var(--brown);
+  padding: 3px 10px;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.page1-tecbuzz-tobble .blog-card-body h4 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+.page1-tecbuzz-tobble .blog-card-body h4 a {
+  transition: color var(--transition);
+}
+.page1-tecbuzz-tobble .blog-card-body h4 a:hover {
+  color: var(--brown);
+}
+.page1-tecbuzz-tobble .blog-read {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--brown);
+}
+.page1-tecbuzz-tobble .blog-read::after {
+  content: ' →';
+}
+
+.page1-tecbuzz-tobble .insta-section {
+  background: var(--white);
+  padding: 80px 0;
+}
+.page1-tecbuzz-tobble .insta-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.page1-tecbuzz-tobble .insta-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--brown);
+  margin-bottom: 14px;
+}
+.page1-tecbuzz-tobble .insta-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+.page1-tecbuzz-tobble .insta-item {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  cursor: pointer;
+}
+.page1-tecbuzz-tobble .insta-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.page1-tecbuzz-tobble .insta-item:hover img {
+  transform: scale(1.08);
+}
+.page1-tecbuzz-tobble .insta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(139, 105, 20, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--transition);
+  gap: 4px;
+}
+.page1-tecbuzz-tobble .insta-item:hover .insta-overlay {
+  opacity: 1;
+}
+.page1-tecbuzz-tobble .insta-overlay svg {
+  width: 24px;
+  height: 24px;
+  color: #fff;
+}
+.page1-tecbuzz-tobble .insta-overlay span {
+  font-size: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.page1-tecbuzz-tobble .slide.active .slide-tag,
+.page1-tecbuzz-tobble .slide.active .slide-title,
+.page1-tecbuzz-tobble .slide.active .slide-desc,
+.page1-tecbuzz-tobble .slide.active .slide-btn {
+  animation: page1FadeUp 0.8s ease both;
+}
+.page1-tecbuzz-tobble .slide.active .slide-title {
+  animation-delay: 0.12s;
+}
+.page1-tecbuzz-tobble .slide.active .slide-desc {
+  animation-delay: 0.22s;
+}
+.page1-tecbuzz-tobble .slide.active .slide-btn {
+  animation-delay: 0.32s;
+}
+.page1-tecbuzz-tobble .service-card,
+.page1-tecbuzz-tobble .portfolio-item,
+.page1-tecbuzz-tobble .blog-card,
+.page1-tecbuzz-tobble .qf-item,
+.page1-tecbuzz-tobble .stat-item {
+  animation: page1SoftRise 0.7s ease both;
+}
+.page1-tecbuzz-tobble .service-card:nth-child(2),
+.page1-tecbuzz-tobble .portfolio-item:nth-child(2),
+.page1-tecbuzz-tobble .blog-card:nth-child(2),
+.page1-tecbuzz-tobble .qf-item:nth-child(2),
+.page1-tecbuzz-tobble .stat-item:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.page1-tecbuzz-tobble .service-card:nth-child(3),
+.page1-tecbuzz-tobble .portfolio-item:nth-child(3),
+.page1-tecbuzz-tobble .blog-card:nth-child(3),
+.page1-tecbuzz-tobble .qf-item:nth-child(3),
+.page1-tecbuzz-tobble .stat-item:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.page1-tecbuzz-tobble .service-card:nth-child(4),
+.page1-tecbuzz-tobble .portfolio-item:nth-child(4),
+.page1-tecbuzz-tobble .qf-item:nth-child(4),
+.page1-tecbuzz-tobble .stat-item:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.page1-tecbuzz-tobble .quality-images .q-img-1 {
+  animation: page1ImageDrift 5s ease-in-out infinite alternate;
+}
+.page1-tecbuzz-tobble .quality-images .q-img-2 {
+  animation: page1ImageDrift 5.5s ease-in-out 0.4s infinite alternate-reverse;
+}
+.page1-tecbuzz-tobble .experience-badge {
+  animation: page1BadgePulse 2.4s ease-in-out infinite;
+}
+@keyframes page1FadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes page1SoftRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes page1ImageDrift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -10px, 0) scale(1.015);
+  }
+}
+@keyframes page1BadgePulse {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page1-tecbuzz-tobble *,
+  .page1-tecbuzz-tobble *::before,
+  .page1-tecbuzz-tobble *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.page1-tecbuzz-tobble .scroll-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 46px;
+  height: 46px;
+  background: var(--brown);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 900;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all var(--transition);
+  border: none;
+}
+.page1-tecbuzz-tobble .scroll-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.page1-tecbuzz-tobble .scroll-top:hover {
+  background: var(--brown-dark);
+}
+.page1-tecbuzz-tobble .scroll-top svg {
+  width: 18px;
+  height: 18px;
+  color: #fff;
+}
+
+.page1-tecbuzz-tobble .modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+.page1-tecbuzz-tobble .modal.open {
+  opacity: 1;
+  pointer-events: all;
+}
+.page1-tecbuzz-tobble .modal-content {
+  position: relative;
+  width: 90%;
+  max-width: 900px;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: var(--radius);
+}
+.page1-tecbuzz-tobble .modal-content iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--radius);
+}
+.page1-tecbuzz-tobble .modal-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+@media (max-width: 1100px) {
+  .page1-tecbuzz-tobble .services-layout {
+    grid-template-columns: 1fr;
+  }
+  .page1-tecbuzz-tobble .services-left {
+    padding-right: 0;
+    margin-bottom: 48px;
+  }
+  .page1-tecbuzz-tobble .quality-layout {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .page1-tecbuzz-tobble .quality-images {
+    height: 400px;
+  }
+  .page1-tecbuzz-tobble .quality-content {
+    padding-left: 0;
+  }
+}
+@media (max-width: 900px) {
+  .page1-tecbuzz-tobble .wood-layout {
+    grid-template-columns: 1fr;
+  }
+  .page1-tecbuzz-tobble .wood-image {
+    height: 360px;
+  }
+  .page1-tecbuzz-tobble .wood-content {
+    padding: 56px 40px;
+  }
+  .page1-tecbuzz-tobble .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .page1-tecbuzz-tobble .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .page1-tecbuzz-tobble .blog-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .page1-tecbuzz-tobble .insta-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 768px) {
+
+  .page1-tecbuzz-tobble .btn-talk {
+    display: none !important;
+  }
+  .page1-tecbuzz-tobble .hero {
+    height: 520px;
+  }
+  .page1-tecbuzz-tobble .slide-content {
+    padding: 0 32px;
+  }
+  .page1-tecbuzz-tobble .slider-dots,
+  .page1-tecbuzz-tobble .slider-arrows {
+    left: 24px;
+    right: 24px;
+    bottom: 20px;
+  }
+  .page1-tecbuzz-tobble .container {
+    padding: 0 20px;
+  }
+  .page1-tecbuzz-tobble .services-grid {
+    grid-template-columns: 1fr;
+  }
+  .page1-tecbuzz-tobble .portfolio-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .page1-tecbuzz-tobble .blog-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .page1-tecbuzz-tobble .blog-grid {
+    grid-template-columns: 1fr;
+  }
+  .page1-tecbuzz-tobble .insta-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 500px) {
+  .page1-tecbuzz-tobble .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+  .page1-tecbuzz-tobble .insta-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .page1-tecbuzz-tobble .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .page1-tecbuzz-tobble .quality-features {
+    grid-template-columns: 1fr;
+  }
+}
+.page1-tecbuzz-tobble { min-height: 100vh; }
+.page1-tecbuzz-tobble button { font-family: inherit; }`;
+
+const page1Html = `<section class="hero" aria-label="Hero slider">
+
+  <div class="slide active" id="slide-0">
+    <img class="slide-bg" src="https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg" alt="Houten hardhouten vloeren" />
+    <div class="slide-content">
+      <span class="slide-tag">Houten hardhouten vloeren</span>
+      <h1 class="slide-title">Vloeren voor <em>uw woning</em></h1>
+      <p class="slide-desc">
+        Wij combineren hoogwaardige materialen met nauwkeurige plaatsing, zodat elke vloer past bij de stijl en het gebruik van uw ruimte.
+      </p>
+      <a href="#" class="slide-btn">
+        Bekijk diensten
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-1">
+    <img
+      class="slide-bg"
+      src="https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg"
+      alt="Parketvloeren van hardhout"
+      style="filter: brightness(0.45) hue-rotate(10deg)"
+    />
+    <div class="slide-content">
+      <span class="slide-tag">Parketvloeren van hardhout</span>
+      <h1 class="slide-title">Vloeren voor <em>Kantoren</em></h1>
+      <p class="slide-desc">
+        Wij combineren hoogwaardige materialen met nauwkeurige plaatsing, zodat elke vloer past bij de stijl en het gebruik van uw ruimte.
+      </p>
+      <a href="#" class="slide-btn">
+        Bekijk portfolio
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="slider-dots">
+    <button class="dot active" data-slide="0" type="button" aria-label="Slide 1"></button>
+    <button class="dot" data-slide="1" type="button" aria-label="Slide 2"></button>
+  </div>
+
+  <div class="slider-arrows">
+    <button class="arrow" data-slider-prev type="button" aria-label="Previous">&#8592;</button>
+    <button class="arrow" data-slider-next type="button" aria-label="Next">&#8594;</button>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="container">
+    <div class="services-layout">
+      <div class="services-left">
+        <span class="section-label">Wat wij doen</span>
+        <h2 class="section-title">Wij zijn er trots op<br />topdiensten te leveren</h2>
+        <div class="divider"></div>
+        <p class="section-subtitle">Wij brengen jarenlange expertise en passie voor vakmanschap naar elk vloerproject, groot of klein.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <h4><a href="#">Premium materialen</a></h4>
+          <p>Wij leveren duurzame houten vloeren met vakmanschap, oog voor detail en een afwerking die jarenlang mooi blijft.</p>
+          <a href="#" class="card-link">Meer informatie</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          </div>
+          <h4><a href="#">Betrouwbare experts</a></h4>
+          <p>Wij leveren duurzame houten vloeren met vakmanschap, oog voor detail en een afwerking die jarenlang mooi blijft.</p>
+          <a href="#" class="card-link">Meer informatie</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 11l3 3L22 4" />
+              <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+            </svg>
+          </div>
+          <h4><a href="#">Kwaliteitsgarantie</a></h4>
+          <p>Wij leveren duurzame houten vloeren met vakmanschap, oog voor detail en een afwerking die jarenlang mooi blijft.</p>
+          <a href="#" class="card-link">Meer informatie</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+            </svg>
+          </div>
+          <h4><a href="#">Flexibele prijzen</a></h4>
+          <p>Wij leveren duurzame houten vloeren met vakmanschap, oog voor detail en een afwerking die jarenlang mooi blijft.</p>
+          <a href="#" class="card-link">Meer informatie</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wood-section">
+  <div class="wood-layout">
+    <div class="wood-image" data-open-modal>
+      <img src="https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg" alt="Natuurlijke houten vloerpanelen" loading="lazy" />
+      <div class="play-btn" aria-label="Play video">
+        <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21" /></svg>
+      </div>
+    </div>
+    <div class="wood-content">
+      <span class="section-label">Creatieve aanpak</span>
+      <h2 class="section-title">Natuurlijke houten vloerpanelen</h2>
+      <p class="section-subtitle">Bekijk een selectie van vloeren die wij met zorg hebben geplaatst voor woningen, kantoren en luxe interieurs.</p>
+      <ul>
+        <li>Vakkundig gelegd en perfect afgewerkt</li>
+        <li>Tijdige uitvoering</li>
+        <li>Duurzame materialen en strak resultaat</li>
+      </ul>
+      <a href="#" class="btn-outline">Bekijk portfolio</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats-section" aria-label="Statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number" data-target="845">845</div>
+        <div class="stat-label">Projecten</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="126">126</div>
+        <div class="stat-label">Mensen</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="18">18</div>
+        <div class="stat-label">Jaren</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number" data-target="9">9</div>
+        <div class="stat-label">Kantoren</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="portfolio-section" id="portfolio">
+  <div class="container">
+    <div class="portfolio-header">
+      <div>
+        <span class="section-label">Ons werk</span>
+        <h2 class="section-title">Uitgelichte projecten</h2>
+      </div>
+      <div class="portfolio-filters">
+        <button class="filter-btn active">Alles</button>
+        <button class="filter-btn">Hardhout</button>
+        <button class="filter-btn">Parket</button>
+        <button class="filter-btn">Luxe</button>
+      </div>
+    </div>
+    <div class="portfolio-grid">
+
+      <div class="portfolio-item">
+        <img src="https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg" alt="Appartementvloeren" loading="lazy" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Vloeren</div>
+          <div class="portfolio-name">Appartementvloeren</div>
+        </div>
+        <a href="#" class="portfolio-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+
+      <div class="portfolio-item">
+        <img
+          src="https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg"
+          alt="Kantoorvloeren"
+          loading="lazy"
+          style="filter: hue-rotate(15deg) brightness(0.95)"
+        />
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Vloeren</div>
+          <div class="portfolio-name">Kantoorvloeren</div>
+        </div>
+        <a href="#" class="portfolio-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+
+      <div class="portfolio-item">
+        <img
+          src="https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg"
+          alt="Hardhout op zolder"
+          loading="lazy"
+          style="filter: sepia(0.2) brightness(0.9)"
+        />
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Vloeren</div>
+          <div class="portfolio-name">Hardhout op zolder</div>
+        </div>
+        <a href="#" class="portfolio-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+
+      <div class="portfolio-item">
+        <img
+          src="https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg"
+          alt="Hardhout in de hal"
+          loading="lazy"
+          style="filter: contrast(1.1) brightness(0.88)"
+        />
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Vloeren</div>
+          <div class="portfolio-name">Hardhout in de hal</div>
+        </div>
+        <a href="#" class="portfolio-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+
+      <div class="portfolio-item">
+        <img
+          src="https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg"
+          alt="Luxe woonkamer"
+          loading="lazy"
+          style="filter: saturate(1.2) brightness(0.85)"
+        />
+        <div class="portfolio-overlay">
+          <div class="portfolio-cat">Vloeren</div>
+          <div class="portfolio-name">Luxe woonkamer</div>
+        </div>
+        <a href="#" class="portfolio-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+        </a>
+      </div>
+
+      <div
+        class="portfolio-item"
+        style="
+          background: var(--cream);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          gap: 16px;
+          padding: 40px;
+          aspect-ratio: 4/3;
+        "
+      >
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brown)">Bekijk al het werk</span>
+        <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; color: var(--dark); text-align: center">Ontdek ons volledige portfolio</h3>
+        <a href="#" class="btn-outline" style="margin-top: 8px">Alles bekijken</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients-section" aria-label="Onze klanten">
+  <div style="overflow: hidden">
+    <div class="clients-track">
+
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl12-copyright.png" alt="Client 1" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl13-copyright.png" alt="Client 2" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl14-copyright.png" alt="Client 3" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl15-copyright.png" alt="Client 4" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl16-copyright.png" alt="Client 5" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl17-copyright.png" alt="Client 6" loading="lazy" />
+
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl12-copyright.png" alt="Client 1" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl13-copyright.png" alt="Client 2" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl14-copyright.png" alt="Client 3" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl15-copyright.png" alt="Client 4" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl16-copyright.png" alt="Client 5" loading="lazy" />
+      <img class="client-logo" src="https://cobble.themerex.net/wp-content/uploads/2023/09/clcl17-copyright.png" alt="Client 6" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section class="quality-section">
+  <div class="container">
+    <div class="quality-layout">
+      <div class="quality-images">
+        <img
+          class="q-img-1"
+          src="https://cobble.themerex.net/wp-content/uploads/elementor/thumbs/image2-copyright-qevadbk8qded2g8y5j8ix1mb1lf0x2vd2gjf26bv74.jpg"
+          alt="Vloeren quality"
+          loading="lazy"
+        />
+        <img
+          class="q-img-2"
+          src="https://cobble.themerex.net/wp-content/uploads/elementor/thumbs/image3-copyright-qevadbka2m260owebtmfjpy3lme78duvw5qy1wbmho.jpg"
+          alt="Vloeren expertise"
+          loading="lazy"
+        />
+        <div class="experience-badge">
+          <div class="num">18+</div>
+          <div class="txt">Jaren<br />ervaring</div>
+        </div>
+      </div>
+      <div class="quality-content">
+        <span class="section-label">Kwaliteit en expertise</span>
+        <h2 class="section-title">Vertrouw uw vloeren toe aan professionals. Wij doen de rest!</h2>
+        <div class="divider"></div>
+        <p class="quality-desc">
+          Met jarenlange ervaring, duurzame materialen en een nauwkeurige werkwijze zorgen wij voor vloeren die sterk, stijlvol en comfortabel zijn.
+        </p>
+        <div class="quality-features">
+          <div class="qf-item">
+            <div class="qf-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
+            <div class="qf-text">
+              <h5>Premium hout</h5>
+              <p>Afkomstig uit gecertificeerde duurzame bossen wereldwijd.</p>
+            </div>
+          </div>
+          <div class="qf-item">
+            <div class="qf-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+              </svg>
+            </div>
+            <div class="qf-text">
+              <h5>Gecertificeerde kwaliteit</h5>
+              <p>Elk project voldoet aan strenge kwaliteitsnormen.</p>
+            </div>
+          </div>
+          <div class="qf-item">
+            <div class="qf-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div class="qf-text">
+              <h5>Snelle oplevering</h5>
+              <p>Projecten worden op tijd afgerond met minimale overlast.</p>
+            </div>
+          </div>
+          <div class="qf-item">
+            <div class="qf-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path
+                  d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.67 19.79 19.79 0 01.1 4.04 2 2 0 012.08 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"
+                />
+              </svg>
+            </div>
+            <div class="qf-text">
+              <h5>24/7 ondersteuning</h5>
+              <p>Ons team staat altijd klaar om uw vragen te beantwoorden.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#" class="btn-talk" style="display: inline-block; margin-top: 8px">Vraag een gratis offerte aan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blog-section" id="blog">
+  <div class="container">
+    <div class="blog-header">
+      <div>
+        <span class="section-label">Onze blog</span>
+        <h2 class="section-title">Laatste nieuws</h2>
+      </div>
+      <a href="#" class="btn-link">Lees meer</a>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="blog-card-img">
+          <img
+            src="https://cobble.themerex.net/wp-content/uploads/2023/06/post17-copyright-840x621.jpg"
+            alt="Vloerservice voor binnen en buiten"
+            loading="lazy"
+          />
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <span class="cat">Vloeren</span>
+            <time>3 jun 2023</time>
+          </div>
+          <h4><a href="#">Vloerservice voor binnen en buiten in uw regio</a></h4>
+          <a href="#" class="blog-read">Lees artikel</a>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="blog-card-img">
+          <img src="https://cobble.themerex.net/wp-content/uploads/2023/06/post18-copyright-840x796.jpg" alt="Beste linoleum in 2023" loading="lazy" />
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <span class="cat">Vloeren</span>
+            <time>24 mei 2023</time>
+          </div>
+          <h4><a href="#">Hoe kiest u het beste linoleum in 2023?</a></h4>
+          <a href="#" class="blog-read">Lees artikel</a>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="blog-card-img">
+          <img
+            src="https://cobble.themerex.net/wp-content/uploads/2023/06/post19-copyright-840x709.jpg"
+            alt="Natuurlijke vloerpanelen versus eco bekleding"
+            loading="lazy"
+          />
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <span class="cat">Vloeren</span>
+            <time>24 mei 2023</time>
+          </div>
+          <h4><a href="#">Natuurlijke vloerpanelen versus eco- en vegan bekleding</a></h4>
+          <a href="#" class="blog-read">Lees artikel</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="insta-section">
+  <div class="insta-header">
+    <div class="insta-handle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="18" height="18">
+        <rect x="2" y="2" width="20" height="20" rx="5" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+      @themerex_net
+    </div>
+    <h2 class="section-title" style="text-align: center">Volg ons op Instagram</h2>
+  </div>
+  <div class="insta-grid">
+    <div class="insta-item">
+      <img src="https://cobble.themerex.net/wp-content/uploads/2023/08/insta1-copyright-370x370.jpg" alt="Instagram 1" loading="lazy" />
+      <div class="insta-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="5" />
+        </svg>
+        <span>5,025 vind-ik-leuks</span>
+      </div>
+    </div>
+    <div class="insta-item">
+      <img src="https://cobble.themerex.net/wp-content/uploads/2023/08/insta2-copyright-370x370.jpg" alt="Instagram 2" loading="lazy" />
+      <div class="insta-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="5" />
+        </svg>
+        <span>8,858 vind-ik-leuks</span>
+      </div>
+    </div>
+    <div class="insta-item">
+      <img src="https://cobble.themerex.net/wp-content/uploads/2023/08/insta3-copyright-370x370.jpg" alt="Instagram 3" loading="lazy" />
+      <div class="insta-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="5" />
+        </svg>
+        <span>98,100 vind-ik-leuks</span>
+      </div>
+    </div>
+    <div class="insta-item">
+      <img src="https://cobble.themerex.net/wp-content/uploads/2023/08/insta4-copyright-370x370.jpg" alt="Instagram 4" loading="lazy" />
+      <div class="insta-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="5" />
+        </svg>
+        <span>2,799 vind-ik-leuks</span>
+      </div>
+    </div>
+    <div class="insta-item">
+      <img src="https://cobble.themerex.net/wp-content/uploads/2023/08/insta5-copyright-370x370.jpg" alt="Instagram 5" loading="lazy" />
+      <div class="insta-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="5" />
+        </svg>
+        <span>6,339 vind-ik-leuks</span>
+      </div>
+    </div>
+    <div class="insta-item">
+      <img src="https://cobble.themerex.net/wp-content/uploads/2023/08/insta6-copyright-370x370.jpg" alt="Instagram 6" loading="lazy" />
+      <div class="insta-overlay">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="2" width="20" height="20" rx="5" />
+          <circle cx="12" cy="12" r="5" />
+        </svg>
+        <span>1,542 vind-ik-leuks</span>
+      </div>
+    </div>
+  </div>
+</section>`;
+
 export const defaultDataPage1: ISection1Data = {
   pageUid: 'page-uid-1',
   pageName: 'Startpagina',
-  styles: "@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');\n\n      /* ============================================================\n       RESET & BASE\n    ============================================================ */\n      .page1-cobble *,\n      .page1-cobble *::before,\n      .page1-cobble *::after {\n        box-sizing: border-box;\n        margin: 0;\n        padding: 0;\n      }\n      .page1-cobble {\n        scroll-behavior: smooth;\n      }\n      .page1-cobble {\n        font-family: 'Inter', sans-serif;\n        font-size: 16px;\n        line-height: 1.6;\n        color: #333;\n        background: #fff;\n        overflow-x: hidden;\n      }\n      .page1-cobble img {\n        max-width: 100%;\n        display: block;\n      }\n      .page1-cobble a {\n        text-decoration: none;\n        color: inherit;\n      }\n      .page1-cobble ul {\n        list-style: none;\n      }\n\n      /* ============================================================\n       CSS VARIABLES\n    ============================================================ */\n      .page1-cobble {\n        --brown: #8b6914;\n        --brown-dark: #6b4f0e;\n        --brown-light: #c4933f;\n        --cream: #f8f3ec;\n        --dark: #1a1a1a;\n        --gray: #666;\n        --light-gray: #f5f5f5;\n        --border: #e8e0d5;\n        --white: #ffffff;\n        --transition: 0.3s ease;\n        --radius: 4px;\n      }\n\n\n      .page1-cobble .btn-talk {\n        background: var(--brown);\n        color: #fff;\n        padding: 11px 24px;\n        font-size: 13px;\n        font-weight: 600;\n        letter-spacing: 0.05em;\n        text-transform: uppercase;\n        border-radius: var(--radius);\n        transition:\n          background var(--transition),\n          transform var(--transition);\n      }\n      .page1-cobble .btn-talk:hover {\n        background: var(--brown-dark);\n        transform: translateY(-1px);\n      }\n\n      /* ============================================================\n       HERO SLIDER\n    ============================================================ */\n      .page1-cobble .hero {\n        position: relative;\n        height: 700px;\n        overflow: hidden;\n        background: #1a1409;\n      }\n      .page1-cobble .slide {\n        position: absolute;\n        inset: 0;\n        opacity: 0;\n        transition: opacity 1.2s ease;\n      }\n      .page1-cobble .slide.active {\n        opacity: 1;\n      }\n      .page1-cobble .slide-bg {\n        width: 100%;\n        height: 100%;\n        object-fit: cover;\n        object-position: center;\n        filter: brightness(0.55);\n        transform: scale(1.05);\n        transition: transform 8s ease;\n      }\n      .page1-cobble .slide.active .slide-bg {\n        transform: scale(1);\n      }\n      .page1-cobble .slide-content {\n        position: absolute;\n        inset: 0;\n        display: flex;\n        flex-direction: column;\n        justify-content: center;\n        padding: 0 80px;\n        max-width: 780px;\n      }\n      .page1-cobble .slide-tag {\n        font-size: 13px;\n        font-weight: 600;\n        letter-spacing: 0.15em;\n        text-transform: uppercase;\n        color: var(--brown-light);\n        margin-bottom: 16px;\n      }\n      .page1-cobble .slide-title {\n        font-family: 'Playfair Display', serif;\n        font-size: clamp(38px, 5vw, 64px);\n        font-weight: 700;\n        color: #fff;\n        line-height: 1.15;\n        margin-bottom: 20px;\n      }\n      .page1-cobble .slide-title em {\n        color: var(--brown-light);\n        font-style: normal;\n      }\n      .page1-cobble .slide-desc {\n        font-size: 16px;\n        color: rgba(255, 255, 255, 0.78);\n        line-height: 1.7;\n        max-width: 520px;\n        margin-bottom: 36px;\n      }\n      .page1-cobble .slide-btn {\n        display: inline-flex;\n        align-items: center;\n        gap: 10px;\n        background: var(--brown);\n        color: #fff;\n        padding: 15px 32px;\n        font-size: 14px;\n        font-weight: 600;\n        letter-spacing: 0.06em;\n        text-transform: uppercase;\n        border-radius: var(--radius);\n        transition:\n          background var(--transition),\n          transform var(--transition);\n        width: fit-content;\n      }\n      .page1-cobble .slide-btn:hover {\n        background: var(--brown-dark);\n        transform: translateY(-2px);\n      }\n      .page1-cobble .slide-btn svg {\n        width: 16px;\n        height: 16px;\n      }\n\n      /* SLIDER CONTROLS */\n      .page1-cobble .slider-dots {\n        position: absolute;\n        bottom: 32px;\n        left: 80px;\n        display: flex;\n        gap: 10px;\n        z-index: 10;\n      }\n      .page1-cobble .dot {\n        width: 10px;\n        height: 10px;\n        border-radius: 50%;\n        background: rgba(255, 255, 255, 0.4);\n        cursor: pointer;\n        transition: all var(--transition);\n        border: none;\n      }\n      .page1-cobble .dot.active {\n        background: var(--brown-light);\n        width: 28px;\n        border-radius: 5px;\n      }\n      .page1-cobble .slider-arrows {\n        position: absolute;\n        bottom: 24px;\n        right: 60px;\n        display: flex;\n        gap: 12px;\n        z-index: 10;\n      }\n      .page1-cobble .arrow {\n        width: 46px;\n        height: 46px;\n        border: 2px solid rgba(255, 255, 255, 0.4);\n        border-radius: 50%;\n        background: transparent;\n        color: #fff;\n        font-size: 18px;\n        cursor: pointer;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        transition: all var(--transition);\n      }\n      .page1-cobble .arrow:hover {\n        background: var(--brown);\n        border-color: var(--brown);\n      }\n\n      /* ============================================================\n       SECTION HELPERS\n    ============================================================ */\n      .page1-cobble .section {\n        padding: 96px 0;\n      }\n      .page1-cobble .section-sm {\n        padding: 60px 0;\n      }\n      .page1-cobble .container {\n        max-width: 1280px;\n        margin: 0 auto;\n        padding: 0 40px;\n      }\n      .page1-cobble .section-label {\n        font-size: 12px;\n        font-weight: 700;\n        letter-spacing: 0.2em;\n        text-transform: uppercase;\n        color: var(--brown);\n        margin-bottom: 14px;\n        display: block;\n      }\n      .page1-cobble .section-title {\n        font-family: 'Playfair Display', serif;\n        font-size: clamp(28px, 3.5vw, 44px);\n        font-weight: 700;\n        color: var(--dark);\n        line-height: 1.2;\n        margin-bottom: 24px;\n      }\n      .page1-cobble .section-subtitle {\n        font-size: 16px;\n        color: var(--gray);\n        max-width: 560px;\n        line-height: 1.7;\n      }\n      .page1-cobble .divider {\n        width: 50px;\n        height: 3px;\n        background: var(--brown);\n        margin: 20px 0;\n      }\n\n      /* ============================================================\n       WHAT WE DO — SERVICES\n    ============================================================ */\n      .page1-cobble .services-section {\n        background: var(--white);\n        padding: 80px 0;\n      }\n      .page1-cobble .services-layout {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 0;\n        align-items: center;\n      }\n      .page1-cobble .services-left {\n        padding-right: 80px;\n      }\n      .page1-cobble .services-grid {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 1px;\n        background: var(--border);\n      }\n      .page1-cobble .service-card {\n        background: var(--white);\n        padding: 36px 32px;\n        position: relative;\n        transition: background var(--transition);\n      }\n      .page1-cobble .service-card:hover {\n        background: var(--cream);\n      }\n      .page1-cobble .service-icon {\n        width: 52px;\n        height: 52px;\n        background: var(--cream);\n        border-radius: 50%;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        margin-bottom: 18px;\n        transition: background var(--transition);\n      }\n      .page1-cobble .service-card:hover .service-icon {\n        background: var(--brown);\n      }\n      .page1-cobble .service-card:hover .service-icon svg {\n        color: #fff;\n      }\n      .page1-cobble .service-icon svg {\n        width: 24px;\n        height: 24px;\n        color: var(--brown);\n        transition: color var(--transition);\n      }\n      .page1-cobble .service-card h4 {\n        font-family: 'Playfair Display', serif;\n        font-size: 18px;\n        font-weight: 600;\n        color: var(--dark);\n        margin-bottom: 10px;\n        line-height: 1.3;\n      }\n      .page1-cobble .service-card h4 a {\n        transition: color var(--transition);\n      }\n      .page1-cobble .service-card h4 a:hover {\n        color: var(--brown);\n      }\n      .page1-cobble .service-card p {\n        font-size: 14px;\n        color: var(--gray);\n        line-height: 1.7;\n      }\n      .page1-cobble .service-card .card-link {\n        display: inline-block;\n        margin-top: 14px;\n        font-size: 13px;\n        font-weight: 600;\n        color: var(--brown);\n        letter-spacing: 0.04em;\n        transition: gap var(--transition);\n      }\n      .page1-cobble .service-card .card-link::after {\n        content: ' →';\n      }\n\n      /* ============================================================\n       VIDEO / WOOD SECTION\n    ============================================================ */\n      .page1-cobble .wood-section {\n        background: var(--cream);\n        padding: 0;\n      }\n      .page1-cobble .wood-layout {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        min-height: 580px;\n      }\n      .page1-cobble .wood-image {\n        position: relative;\n        overflow: hidden;\n        cursor: pointer;\n      }\n      .page1-cobble .wood-image img {\n        width: 100%;\n        height: 100%;\n        object-fit: cover;\n        transition: transform 0.6s ease;\n      }\n      .page1-cobble .wood-image:hover img {\n        transform: scale(1.04);\n      }\n      .page1-cobble .play-btn {\n        position: absolute;\n        top: 50%;\n        left: 50%;\n        transform: translate(-50%, -50%);\n        width: 72px;\n        height: 72px;\n        background: var(--brown);\n        border-radius: 50%;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        transition: all var(--transition);\n        box-shadow: 0 0 0 12px rgba(139, 105, 20, 0.2);\n      }\n      .page1-cobble .play-btn:hover {\n        background: var(--dark);\n        box-shadow: 0 0 0 18px rgba(26, 26, 26, 0.15);\n        transform: translate(-50%, -50%) scale(1.08);\n      }\n      .page1-cobble .play-btn svg {\n        width: 28px;\n        height: 28px;\n        color: #fff;\n        margin-left: 4px;\n      }\n      .page1-cobble .wood-content {\n        padding: 80px 70px;\n        display: flex;\n        flex-direction: column;\n        justify-content: center;\n      }\n      .page1-cobble .wood-content ul {\n        margin: 24px 0 36px;\n        display: flex;\n        flex-direction: column;\n        gap: 12px;\n      }\n      .page1-cobble .wood-content ul li {\n        display: flex;\n        align-items: center;\n        gap: 12px;\n        font-size: 15px;\n        color: var(--dark);\n      }\n      .page1-cobble .wood-content ul li::before {\n        content: '';\n        width: 8px;\n        height: 8px;\n        background: var(--brown);\n        border-radius: 50%;\n        flex-shrink: 0;\n      }\n      .page1-cobble .btn-outline {\n        display: inline-flex;\n        align-items: center;\n        gap: 8px;\n        border: 2px solid var(--brown);\n        color: var(--brown);\n        padding: 13px 28px;\n        font-size: 13px;\n        font-weight: 600;\n        letter-spacing: 0.06em;\n        text-transform: uppercase;\n        border-radius: var(--radius);\n        width: fit-content;\n        transition: all var(--transition);\n      }\n      .page1-cobble .btn-outline:hover {\n        background: var(--brown);\n        color: #fff;\n        transform: translateY(-2px);\n      }\n\n      /* ============================================================\n       STATS COUNTER\n    ============================================================ */\n      .page1-cobble .stats-section {\n        background: var(--dark);\n        padding: 60px 0;\n      }\n      .page1-cobble .stats-grid {\n        display: grid;\n        grid-template-columns: repeat(4, 1fr);\n        gap: 1px;\n        background: rgba(255, 255, 255, 0.08);\n      }\n      .page1-cobble .stat-item {\n        background: var(--dark);\n        padding: 40px 20px;\n        text-align: center;\n      }\n      .page1-cobble .stat-number {\n        font-family: 'Playfair Display', serif;\n        font-size: clamp(40px, 5vw, 64px);\n        font-weight: 700;\n        color: var(--brown-light);\n        line-height: 1;\n        margin-bottom: 10px;\n      }\n      .page1-cobble .stat-label {\n        font-size: 14px;\n        letter-spacing: 0.1em;\n        text-transform: uppercase;\n        color: rgba(255, 255, 255, 0.55);\n      }\n\n      /* ============================================================\n       PORTFOLIO\n    ============================================================ */\n      .page1-cobble .portfolio-section {\n        background: var(--white);\n        padding: 96px 0;\n      }\n      .page1-cobble .portfolio-header {\n        display: flex;\n        align-items: flex-end;\n        justify-content: space-between;\n        margin-bottom: 48px;\n      }\n      .page1-cobble .portfolio-filters {\n        display: flex;\n        gap: 6px;\n      }\n      .page1-cobble .filter-btn {\n        padding: 8px 18px;\n        font-size: 13px;\n        font-weight: 500;\n        border: 1px solid var(--border);\n        border-radius: 50px;\n        background: transparent;\n        color: var(--gray);\n        cursor: pointer;\n        transition: all var(--transition);\n      }\n      .page1-cobble .filter-btn:hover,\n      .page1-cobble .filter-btn.active {\n        background: var(--brown);\n        border-color: var(--brown);\n        color: #fff;\n      }\n      .page1-cobble .portfolio-grid {\n        display: grid;\n        grid-template-columns: repeat(3, 1fr);\n        gap: 20px;\n      }\n      .page1-cobble .portfolio-item {\n        position: relative;\n        overflow: hidden;\n        border-radius: var(--radius);\n        aspect-ratio: 4/3;\n        cursor: pointer;\n      }\n      .page1-cobble .portfolio-item img {\n        width: 100%;\n        height: 100%;\n        object-fit: cover;\n        transition: transform 0.5s ease;\n      }\n      .page1-cobble .portfolio-item:hover img {\n        transform: scale(1.07);\n      }\n      .page1-cobble .portfolio-overlay {\n        position: absolute;\n        inset: 0;\n        background: linear-gradient(to top, rgba(26, 20, 8, 0.85) 0%, transparent 50%);\n        opacity: 0;\n        transition: opacity var(--transition);\n        display: flex;\n        flex-direction: column;\n        justify-content: flex-end;\n        padding: 28px;\n      }\n      .page1-cobble .portfolio-item:hover .portfolio-overlay {\n        opacity: 1;\n      }\n      .page1-cobble .portfolio-cat {\n        font-size: 11px;\n        font-weight: 700;\n        letter-spacing: 0.15em;\n        text-transform: uppercase;\n        color: var(--brown-light);\n        margin-bottom: 6px;\n      }\n      .page1-cobble .portfolio-name {\n        font-family: 'Playfair Display', serif;\n        font-size: 20px;\n        font-weight: 600;\n        color: #fff;\n      }\n      .page1-cobble .portfolio-link {\n        position: absolute;\n        top: 20px;\n        right: 20px;\n        width: 36px;\n        height: 36px;\n        background: var(--brown);\n        border-radius: 50%;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        opacity: 0;\n        transform: scale(0.7);\n        transition: all var(--transition);\n      }\n      .page1-cobble .portfolio-item:hover .portfolio-link {\n        opacity: 1;\n        transform: scale(1);\n      }\n      .page1-cobble .portfolio-link svg {\n        width: 14px;\n        height: 14px;\n        color: #fff;\n      }\n\n      /* ============================================================\n       CLIENTS LOGOS\n    ============================================================ */\n      .page1-cobble .clients-section {\n        background: var(--light-gray);\n        padding: 50px 0;\n        overflow: hidden;\n      }\n      .page1-cobble .clients-track {\n        display: flex;\n        gap: 60px;\n        align-items: center;\n        animation: marquee 22s linear infinite;\n        width: max-content;\n      }\n      @keyframes marquee {\n        from {\n          transform: translateX(0);\n        }\n        to {\n          transform: translateX(-50%);\n        }\n      }\n      .page1-cobble .client-logo {\n        height: 44px;\n        width: auto;\n        filter: grayscale(100%) opacity(0.5);\n        transition: filter var(--transition);\n        flex-shrink: 0;\n      }\n      .page1-cobble .client-logo:hover {\n        filter: grayscale(0%) opacity(1);\n      }\n\n      /* ============================================================\n       QUALITY / EXPERTISE\n    ============================================================ */\n      .page1-cobble .quality-section {\n        background: var(--white);\n        padding: 96px 0;\n      }\n      .page1-cobble .quality-layout {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 80px;\n        align-items: center;\n      }\n      .page1-cobble .quality-images {\n        position: relative;\n        height: 520px;\n      }\n      .page1-cobble .q-img-1 {\n        position: absolute;\n        top: 0;\n        left: 0;\n        width: 72%;\n        height: 72%;\n        object-fit: cover;\n        border-radius: var(--radius);\n        box-shadow: 12px 12px 40px rgba(0, 0, 0, 0.12);\n        z-index: 2;\n      }\n      .page1-cobble .q-img-2 {\n        position: absolute;\n        bottom: 0;\n        right: 0;\n        width: 60%;\n        height: 60%;\n        object-fit: cover;\n        border-radius: var(--radius);\n        box-shadow: 12px 12px 40px rgba(0, 0, 0, 0.12);\n        z-index: 3;\n      }\n      .page1-cobble .experience-badge {\n        position: absolute;\n        bottom: 60px;\n        left: 0;\n        background: var(--brown);\n        color: #fff;\n        padding: 20px 28px;\n        border-radius: var(--radius);\n        z-index: 4;\n        box-shadow: 0 8px 24px rgba(139, 105, 20, 0.35);\n      }\n      .page1-cobble .experience-badge .num {\n        font-family: 'Playfair Display', serif;\n        font-size: 42px;\n        font-weight: 700;\n        line-height: 1;\n      }\n      .page1-cobble .experience-badge .txt {\n        font-size: 13px;\n        opacity: 0.85;\n        margin-top: 4px;\n      }\n      .page1-cobble .quality-content {\n        padding-left: 20px;\n      }\n      .page1-cobble .quality-features {\n        display: grid;\n        grid-template-columns: 1fr 1fr;\n        gap: 24px;\n        margin: 36px 0;\n      }\n      .page1-cobble .qf-item {\n        display: flex;\n        align-items: flex-start;\n        gap: 14px;\n      }\n      .page1-cobble .qf-icon {\n        width: 44px;\n        height: 44px;\n        background: var(--cream);\n        border-radius: var(--radius);\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        flex-shrink: 0;\n      }\n      .page1-cobble .qf-icon svg {\n        width: 20px;\n        height: 20px;\n        color: var(--brown);\n      }\n      .page1-cobble .qf-text h5 {\n        font-size: 15px;\n        font-weight: 600;\n        color: var(--dark);\n        margin-bottom: 4px;\n      }\n      .page1-cobble .qf-text p {\n        font-size: 13px;\n        color: var(--gray);\n        line-height: 1.6;\n      }\n      .page1-cobble .quality-desc {\n        font-size: 15px;\n        color: var(--gray);\n        line-height: 1.8;\n      }\n\n      /* ============================================================\n       BLOG\n    ============================================================ */\n      .page1-cobble .blog-section {\n        background: var(--cream);\n        padding: 96px 0;\n      }\n      .page1-cobble .blog-header {\n        display: flex;\n        align-items: flex-end;\n        justify-content: space-between;\n        margin-bottom: 48px;\n      }\n      .page1-cobble .btn-link {\n        display: inline-flex;\n        align-items: center;\n        gap: 8px;\n        font-size: 13px;\n        font-weight: 600;\n        letter-spacing: 0.05em;\n        text-transform: uppercase;\n        color: var(--brown);\n        transition: gap var(--transition);\n      }\n      .page1-cobble .btn-link:hover {\n        gap: 14px;\n      }\n      .page1-cobble .btn-link::after {\n        content: '→';\n      }\n      .page1-cobble .blog-grid {\n        display: grid;\n        grid-template-columns: repeat(3, 1fr);\n        gap: 28px;\n      }\n      .page1-cobble .blog-card {\n        background: var(--white);\n        border-radius: var(--radius);\n        overflow: hidden;\n        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);\n        transition:\n          transform var(--transition),\n          box-shadow var(--transition);\n      }\n      .page1-cobble .blog-card:hover {\n        transform: translateY(-6px);\n        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);\n      }\n      .page1-cobble .blog-card-img {\n        overflow: hidden;\n        aspect-ratio: 16/10;\n      }\n      .page1-cobble .blog-card-img img {\n        width: 100%;\n        height: 100%;\n        object-fit: cover;\n        transition: transform 0.5s ease;\n      }\n      .page1-cobble .blog-card:hover .blog-card-img img {\n        transform: scale(1.06);\n      }\n      .page1-cobble .blog-card-body {\n        padding: 28px;\n      }\n      .page1-cobble .blog-meta {\n        display: flex;\n        align-items: center;\n        gap: 12px;\n        margin-bottom: 14px;\n        font-size: 12px;\n        color: var(--gray);\n      }\n      .page1-cobble .blog-meta .cat {\n        background: var(--cream);\n        color: var(--brown);\n        padding: 3px 10px;\n        border-radius: 50px;\n        font-weight: 600;\n        font-size: 11px;\n        letter-spacing: 0.06em;\n        text-transform: uppercase;\n      }\n      .page1-cobble .blog-card-body h4 {\n        font-family: 'Playfair Display', serif;\n        font-size: 18px;\n        font-weight: 600;\n        color: var(--dark);\n        line-height: 1.4;\n        margin-bottom: 14px;\n      }\n      .page1-cobble .blog-card-body h4 a {\n        transition: color var(--transition);\n      }\n      .page1-cobble .blog-card-body h4 a:hover {\n        color: var(--brown);\n      }\n      .page1-cobble .blog-read {\n        font-size: 13px;\n        font-weight: 600;\n        color: var(--brown);\n      }\n      .page1-cobble .blog-read::after {\n        content: ' →';\n      }\n\n      /* ============================================================\n       INSTAGRAM\n    ============================================================ */\n      .page1-cobble .insta-section {\n        background: var(--white);\n        padding: 80px 0;\n      }\n      .page1-cobble .insta-header {\n        text-align: center;\n        margin-bottom: 40px;\n      }\n      .page1-cobble .insta-handle {\n        display: inline-flex;\n        align-items: center;\n        gap: 8px;\n        font-size: 15px;\n        font-weight: 600;\n        color: var(--brown);\n        margin-bottom: 14px;\n      }\n      .page1-cobble .insta-grid {\n        display: grid;\n        grid-template-columns: repeat(6, 1fr);\n        gap: 6px;\n      }\n      .page1-cobble .insta-item {\n        position: relative;\n        aspect-ratio: 1;\n        overflow: hidden;\n        cursor: pointer;\n      }\n      .page1-cobble .insta-item img {\n        width: 100%;\n        height: 100%;\n        object-fit: cover;\n        transition: transform 0.5s ease;\n      }\n      .page1-cobble .insta-item:hover img {\n        transform: scale(1.08);\n      }\n      .page1-cobble .insta-overlay {\n        position: absolute;\n        inset: 0;\n        background: rgba(139, 105, 20, 0.7);\n        display: flex;\n        flex-direction: column;\n        align-items: center;\n        justify-content: center;\n        opacity: 0;\n        transition: opacity var(--transition);\n        gap: 4px;\n      }\n      .page1-cobble .insta-item:hover .insta-overlay {\n        opacity: 1;\n      }\n      .page1-cobble .insta-overlay svg {\n        width: 24px;\n        height: 24px;\n        color: #fff;\n      }\n      .page1-cobble .insta-overlay span {\n        font-size: 12px;\n        color: #fff;\n        font-weight: 600;\n      }\n\n\n\n\n      /* ============================================================\n       EXTRA SITE ANIMATION\n    ============================================================ */\n      .page1-cobble .slide.active .slide-tag,\n      .page1-cobble .slide.active .slide-title,\n      .page1-cobble .slide.active .slide-desc,\n      .page1-cobble .slide.active .slide-btn {\n        animation: page1FadeUp 0.8s ease both;\n      }\n      .page1-cobble .slide.active .slide-title {\n        animation-delay: 0.12s;\n      }\n      .page1-cobble .slide.active .slide-desc {\n        animation-delay: 0.22s;\n      }\n      .page1-cobble .slide.active .slide-btn {\n        animation-delay: 0.32s;\n      }\n      .page1-cobble .service-card,\n      .page1-cobble .portfolio-item,\n      .page1-cobble .blog-card,\n      .page1-cobble .qf-item,\n      .page1-cobble .stat-item {\n        animation: page1SoftRise 0.7s ease both;\n      }\n      .page1-cobble .service-card:nth-child(2),\n      .page1-cobble .portfolio-item:nth-child(2),\n      .page1-cobble .blog-card:nth-child(2),\n      .page1-cobble .qf-item:nth-child(2),\n      .page1-cobble .stat-item:nth-child(2) {\n        animation-delay: 0.08s;\n      }\n      .page1-cobble .service-card:nth-child(3),\n      .page1-cobble .portfolio-item:nth-child(3),\n      .page1-cobble .blog-card:nth-child(3),\n      .page1-cobble .qf-item:nth-child(3),\n      .page1-cobble .stat-item:nth-child(3) {\n        animation-delay: 0.16s;\n      }\n      .page1-cobble .service-card:nth-child(4),\n      .page1-cobble .portfolio-item:nth-child(4),\n      .page1-cobble .qf-item:nth-child(4),\n      .page1-cobble .stat-item:nth-child(4) {\n        animation-delay: 0.24s;\n      }\n      .page1-cobble .quality-images .q-img-1 {\n        animation: page1ImageDrift 5s ease-in-out infinite alternate;\n      }\n      .page1-cobble .quality-images .q-img-2 {\n        animation: page1ImageDrift 5.5s ease-in-out 0.4s infinite alternate-reverse;\n      }\n      .page1-cobble .experience-badge {\n        animation: page1BadgePulse 2.4s ease-in-out infinite;\n      }\n      @keyframes page1FadeUp {\n        from {\n          opacity: 0;\n          transform: translateY(28px);\n        }\n        to {\n          opacity: 1;\n          transform: translateY(0);\n        }\n      }\n      @keyframes page1SoftRise {\n        from {\n          opacity: 0;\n          transform: translateY(18px);\n        }\n        to {\n          opacity: 1;\n          transform: translateY(0);\n        }\n      }\n      @keyframes page1ImageDrift {\n        from {\n          transform: translate3d(0, 0, 0) scale(1);\n        }\n        to {\n          transform: translate3d(0, -10px, 0) scale(1.015);\n        }\n      }\n      @keyframes page1BadgePulse {\n        0%, 100% {\n          transform: translateY(0);\n        }\n        50% {\n          transform: translateY(-6px);\n        }\n      }\n      @media (prefers-reduced-motion: reduce) {\n        .page1-cobble *,\n        .page1-cobble *::before,\n        .page1-cobble *::after {\n          animation-duration: 0.01ms !important;\n          animation-iteration-count: 1 !important;\n          scroll-behavior: auto !important;\n        }\n      }\n\n      /* SCROLL TO TOP */\n      .page1-cobble .scroll-top {\n        position: fixed;\n        bottom: 32px;\n        right: 32px;\n        width: 46px;\n        height: 46px;\n        background: var(--brown);\n        border-radius: 50%;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        cursor: pointer;\n        z-index: 900;\n        opacity: 0;\n        transform: translateY(20px);\n        transition: all var(--transition);\n        border: none;\n      }\n      .page1-cobble .scroll-top.visible {\n        opacity: 1;\n        transform: translateY(0);\n      }\n      .page1-cobble .scroll-top:hover {\n        background: var(--brown-dark);\n      }\n      .page1-cobble .scroll-top svg {\n        width: 18px;\n        height: 18px;\n        color: #fff;\n      }\n\n      /* VIDEO MODAL */\n      .page1-cobble .modal {\n        position: fixed;\n        inset: 0;\n        background: rgba(0, 0, 0, 0.88);\n        z-index: 9999;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        opacity: 0;\n        pointer-events: none;\n        transition: opacity var(--transition);\n      }\n      .page1-cobble .modal.open {\n        opacity: 1;\n        pointer-events: all;\n      }\n      .page1-cobble .modal-content {\n        position: relative;\n        width: 90%;\n        max-width: 900px;\n        aspect-ratio: 16/9;\n        background: #000;\n        border-radius: var(--radius);\n      }\n      .page1-cobble .modal-content iframe {\n        width: 100%;\n        height: 100%;\n        border: none;\n        border-radius: var(--radius);\n      }\n      .page1-cobble .modal-close {\n        position: absolute;\n        top: -44px;\n        right: 0;\n        background: none;\n        border: none;\n        color: #fff;\n        font-size: 28px;\n        cursor: pointer;\n        padding: 4px;\n      }\n\n      /* ============================================================\n       RESPONSIVE\n    ============================================================ */\n      @media (max-width: 1100px) {\n        .page1-cobble .services-layout {\n          grid-template-columns: 1fr;\n        }\n        .page1-cobble .services-left {\n          padding-right: 0;\n          margin-bottom: 48px;\n        }\n        .page1-cobble .quality-layout {\n          grid-template-columns: 1fr;\n          gap: 60px;\n        }\n        .page1-cobble .quality-images {\n          height: 400px;\n        }\n        .page1-cobble .quality-content {\n          padding-left: 0;\n        }\n      }\n      @media (max-width: 900px) {\n        .page1-cobble .wood-layout {\n          grid-template-columns: 1fr;\n        }\n        .page1-cobble .wood-image {\n          height: 360px;\n        }\n        .page1-cobble .wood-content {\n          padding: 56px 40px;\n        }\n        .page1-cobble .stats-grid {\n          grid-template-columns: repeat(2, 1fr);\n        }\n        .page1-cobble .portfolio-grid {\n          grid-template-columns: repeat(2, 1fr);\n        }\n        .page1-cobble .blog-grid {\n          grid-template-columns: 1fr 1fr;\n        }\n        .page1-cobble .insta-grid {\n          grid-template-columns: repeat(3, 1fr);\n        }\n      }\n      @media (max-width: 768px) {\n        /* Hide cart & Let's Talk from header — they live in the mobile menu */\n        .page1-cobble .btn-talk {\n          display: none !important;\n        }\n        .page1-cobble .hero {\n          height: 520px;\n        }\n        .page1-cobble .slide-content {\n          padding: 0 32px;\n        }\n        .page1-cobble .slider-dots,\n        .page1-cobble .slider-arrows {\n          left: 24px;\n          right: 24px;\n          bottom: 20px;\n        }\n        .page1-cobble .container {\n          padding: 0 20px;\n        }\n        .page1-cobble .section {\n          padding: 64px 0;\n        }\n        .page1-cobble .services-grid {\n          grid-template-columns: 1fr;\n        }\n        .page1-cobble .portfolio-header {\n          flex-direction: column;\n          align-items: flex-start;\n          gap: 20px;\n        }\n        .page1-cobble .blog-header {\n          flex-direction: column;\n          align-items: flex-start;\n          gap: 16px;\n        }\n        .page1-cobble .blog-grid {\n          grid-template-columns: 1fr;\n        }\n        .page1-cobble .insta-grid {\n          grid-template-columns: repeat(3, 1fr);\n        }\n      }\n      @media (max-width: 500px) {\n        .page1-cobble .portfolio-grid {\n          grid-template-columns: 1fr;\n        }\n        .page1-cobble .insta-grid {\n          grid-template-columns: repeat(2, 1fr);\n        }\n        .page1-cobble .stats-grid {\n          grid-template-columns: repeat(2, 1fr);\n        }\n        .page1-cobble .quality-features {\n          grid-template-columns: 1fr;\n        }\n      }\n.page1-cobble { min-height: 100vh; }\n.page1-cobble button { font-family: inherit; }\n",
-  html: "<!-- ============================================================\r\n         HERO SLIDER\r\n    ============================================================ -->\r\n      <section class=\"hero\" aria-label=\"Hero slider\">\r\n        <!-- SLIDE 1 -->\r\n        <div class=\"slide active\" id=\"slide-0\">\r\n          <img class=\"slide-bg\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg\" alt=\"Houten hardhouten vloeren\" />\r\n          <div class=\"slide-content\">\r\n            <span class=\"slide-tag\">Houten hardhouten vloeren</span>\r\n            <h1 class=\"slide-title\">Vloeren voor <em>uw woning</em></h1>\r\n            <p class=\"slide-desc\">\r\n              Wij combineren hoogwaardige materialen met nauwkeurige plaatsing, zodat elke vloer past bij de stijl en het gebruik van uw ruimte.\r\n            </p>\r\n            <a href=\"#\" class=\"slide-btn\">\r\n              Bekijk diensten\r\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\" /></svg>\r\n            </a>\r\n          </div>\r\n        </div>\r\n        <!-- SLIDE 2 -->\r\n        <div class=\"slide\" id=\"slide-1\">\r\n          <img\r\n            class=\"slide-bg\"\r\n            src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg\"\r\n            alt=\"Parketvloeren van hardhout\"\r\n            style=\"filter: brightness(0.45) hue-rotate(10deg)\"\r\n          />\r\n          <div class=\"slide-content\">\r\n            <span class=\"slide-tag\">Parketvloeren van hardhout</span>\r\n            <h1 class=\"slide-title\">Vloeren voor <em>Kantoren</em></h1>\r\n            <p class=\"slide-desc\">\r\n              Wij combineren hoogwaardige materialen met nauwkeurige plaatsing, zodat elke vloer past bij de stijl en het gebruik van uw ruimte.\r\n            </p>\r\n            <a href=\"#\" class=\"slide-btn\">\r\n              Bekijk portfolio\r\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\" /></svg>\r\n            </a>\r\n          </div>\r\n        </div>\r\n        <!-- DOTS -->\r\n        <div class=\"slider-dots\">\r\n          <button class=\"dot active\" data-slide=\"0\" type=\"button\" aria-label=\"Slide 1\"></button>\r\n          <button class=\"dot\" data-slide=\"1\" type=\"button\" aria-label=\"Slide 2\"></button>\r\n        </div>\r\n        <!-- ARROWS -->\r\n        <div class=\"slider-arrows\">\r\n          <button class=\"arrow\" data-slider-prev type=\"button\" aria-label=\"Previous\">&#8592;</button>\r\n          <button class=\"arrow\" data-slider-next type=\"button\" aria-label=\"Next\">&#8594;</button>\r\n        </div>\r\n      </section>\r\n\r\n      <!-- ============================================================\r\n         WHAT WE DO — SERVICES\r\n    ============================================================ -->\r\n      <section class=\"services-section\" id=\"services\">\r\n        <div class=\"container\">\r\n          <div class=\"services-layout\">\r\n            <div class=\"services-left\">\r\n              <span class=\"section-label\">Wat wij doen</span>\r\n              <h2 class=\"section-title\">Wij zijn er trots op<br />topdiensten te leveren</h2>\r\n              <div class=\"divider\"></div>\r\n              <p class=\"section-subtitle\">Wij brengen jarenlange expertise en passie voor vakmanschap naar elk vloerproject, groot of klein.</p>\r\n            </div>\r\n            <div class=\"services-grid\">\r\n              <div class=\"service-card\">\r\n                <div class=\"service-icon\">\r\n                  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                    <path d=\"M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5\" />\r\n                  </svg>\r\n                </div>\r\n                <h4><a href=\"#\">Premium materialen</a></h4>\r\n                <p>Wij leveren duurzame houten vloeren met vakmanschap, oog voor detail en een afwerking die jarenlang mooi blijft.</p>\r\n                <a href=\"#\" class=\"card-link\">Meer informatie</a>\r\n              </div>\r\n              <div class=\"service-card\">\r\n                <div class=\"service-icon\">\r\n                  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                    <path d=\"M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2\" />\r\n                    <circle cx=\"9\" cy=\"7\" r=\"4\" />\r\n                    <path d=\"M23 21v-2a4 4 0 00-3-3.87\" />\r\n                    <path d=\"M16 3.13a4 4 0 010 7.75\" />\r\n                  </svg>\r\n                </div>\r\n                <h4><a href=\"#\">Betrouwbare experts</a></h4>\r\n                <p>Wij leveren duurzame houten vloeren met vakmanschap, oog voor detail en een afwerking die jarenlang mooi blijft.</p>\r\n                <a href=\"#\" class=\"card-link\">Meer informatie</a>\r\n              </div>\r\n              <div class=\"service-card\">\r\n                <div class=\"service-icon\">\r\n                  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                    <path d=\"M9 11l3 3L22 4\" />\r\n                    <path d=\"M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11\" />\r\n                  </svg>\r\n                </div>\r\n                <h4><a href=\"#\">Kwaliteitsgarantie</a></h4>\r\n                <p>Wij leveren duurzame houten vloeren met vakmanschap, oog voor detail en een afwerking die jarenlang mooi blijft.</p>\r\n                <a href=\"#\" class=\"card-link\">Meer informatie</a>\r\n              </div>\r\n              <div class=\"service-card\">\r\n                <div class=\"service-icon\">\r\n                  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                    <line x1=\"12\" y1=\"1\" x2=\"12\" y2=\"23\" />\r\n                    <path d=\"M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6\" />\r\n                  </svg>\r\n                </div>\r\n                <h4><a href=\"#\">Flexibele prijzen</a></h4>\r\n                <p>Wij leveren duurzame houten vloeren met vakmanschap, oog voor detail en een afwerking die jarenlang mooi blijft.</p>\r\n                <a href=\"#\" class=\"card-link\">Meer informatie</a>\r\n              </div>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </section>\r\n\r\n      <!-- ============================================================\r\n         NATURAL WOODEN FLOOR — VIDEO SECTION\r\n    ============================================================ -->\r\n      <section class=\"wood-section\">\r\n        <div class=\"wood-layout\">\r\n          <div class=\"wood-image\" data-open-modal>\r\n            <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg\" alt=\"Natuurlijke houten vloerpanelen\" loading=\"lazy\" />\r\n            <div class=\"play-btn\" aria-label=\"Play video\">\r\n              <svg viewBox=\"0 0 24 24\" fill=\"currentColor\"><polygon points=\"5,3 19,12 5,21\" /></svg>\r\n            </div>\r\n          </div>\r\n          <div class=\"wood-content\">\r\n            <span class=\"section-label\">Creatieve aanpak</span>\r\n            <h2 class=\"section-title\">Natuurlijke houten vloerpanelen</h2>\r\n            <p class=\"section-subtitle\">Bekijk een selectie van vloeren die wij met zorg hebben geplaatst voor woningen, kantoren en luxe interieurs.</p>\r\n            <ul>\r\n              <li>Vakkundig gelegd en perfect afgewerkt</li>\r\n              <li>Tijdige uitvoering</li>\r\n              <li>Duurzame materialen en strak resultaat</li>\r\n            </ul>\r\n            <a href=\"#\" class=\"btn-outline\">Bekijk portfolio</a>\r\n          </div>\r\n        </div>\r\n      </section>\r\n\r\n      <!-- ============================================================\r\n         STATS COUNTER\r\n    ============================================================ -->\r\n      <section class=\"stats-section\" aria-label=\"Statistics\">\r\n        <div class=\"container\">\r\n          <div class=\"stats-grid\">\r\n            <div class=\"stat-item\">\r\n              <div class=\"stat-number\" data-target=\"845\">845</div>\r\n              <div class=\"stat-label\">Projecten</div>\r\n            </div>\r\n            <div class=\"stat-item\">\r\n              <div class=\"stat-number\" data-target=\"126\">126</div>\r\n              <div class=\"stat-label\">Mensen</div>\r\n            </div>\r\n            <div class=\"stat-item\">\r\n              <div class=\"stat-number\" data-target=\"18\">18</div>\r\n              <div class=\"stat-label\">Jaren</div>\r\n            </div>\r\n            <div class=\"stat-item\">\r\n              <div class=\"stat-number\" data-target=\"9\">9</div>\r\n              <div class=\"stat-label\">Kantoren</div>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </section>\r\n\r\n      <!-- ============================================================\r\n         PORTFOLIO\r\n    ============================================================ -->\r\n      <section class=\"portfolio-section\" id=\"portfolio\">\r\n        <div class=\"container\">\r\n          <div class=\"portfolio-header\">\r\n            <div>\r\n              <span class=\"section-label\">Ons werk</span>\r\n              <h2 class=\"section-title\">Uitgelichte projecten</h2>\r\n            </div>\r\n            <div class=\"portfolio-filters\">\r\n              <button class=\"filter-btn active\">Alles</button>\r\n              <button class=\"filter-btn\">Hardhout</button>\r\n              <button class=\"filter-btn\">Parket</button>\r\n              <button class=\"filter-btn\">Luxe</button>\r\n            </div>\r\n          </div>\r\n          <div class=\"portfolio-grid\">\r\n            <!-- Item 1 -->\r\n            <div class=\"portfolio-item\">\r\n              <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg\" alt=\"Appartementvloeren\" loading=\"lazy\" />\r\n              <div class=\"portfolio-overlay\">\r\n                <div class=\"portfolio-cat\">Vloeren</div>\r\n                <div class=\"portfolio-name\">Appartementvloeren</div>\r\n              </div>\r\n              <a href=\"#\" class=\"portfolio-link\">\r\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\" /></svg>\r\n              </a>\r\n            </div>\r\n            <!-- Item 2 -->\r\n            <div class=\"portfolio-item\">\r\n              <img\r\n                src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg\"\r\n                alt=\"Kantoorvloeren\"\r\n                loading=\"lazy\"\r\n                style=\"filter: hue-rotate(15deg) brightness(0.95)\"\r\n              />\r\n              <div class=\"portfolio-overlay\">\r\n                <div class=\"portfolio-cat\">Vloeren</div>\r\n                <div class=\"portfolio-name\">Kantoorvloeren</div>\r\n              </div>\r\n              <a href=\"#\" class=\"portfolio-link\">\r\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\" /></svg>\r\n              </a>\r\n            </div>\r\n            <!-- Item 3 -->\r\n            <div class=\"portfolio-item\">\r\n              <img\r\n                src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg\"\r\n                alt=\"Hardhout op zolder\"\r\n                loading=\"lazy\"\r\n                style=\"filter: sepia(0.2) brightness(0.9)\"\r\n              />\r\n              <div class=\"portfolio-overlay\">\r\n                <div class=\"portfolio-cat\">Vloeren</div>\r\n                <div class=\"portfolio-name\">Hardhout op zolder</div>\r\n              </div>\r\n              <a href=\"#\" class=\"portfolio-link\">\r\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\" /></svg>\r\n              </a>\r\n            </div>\r\n            <!-- Item 4 -->\r\n            <div class=\"portfolio-item\">\r\n              <img\r\n                src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg\"\r\n                alt=\"Hardhout in de hal\"\r\n                loading=\"lazy\"\r\n                style=\"filter: contrast(1.1) brightness(0.88)\"\r\n              />\r\n              <div class=\"portfolio-overlay\">\r\n                <div class=\"portfolio-cat\">Vloeren</div>\r\n                <div class=\"portfolio-name\">Hardhout in de hal</div>\r\n              </div>\r\n              <a href=\"#\" class=\"portfolio-link\">\r\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\" /></svg>\r\n              </a>\r\n            </div>\r\n            <!-- Item 5 -->\r\n            <div class=\"portfolio-item\">\r\n              <img\r\n                src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/image22-copyright.jpg\"\r\n                alt=\"Luxe woonkamer\"\r\n                loading=\"lazy\"\r\n                style=\"filter: saturate(1.2) brightness(0.85)\"\r\n              />\r\n              <div class=\"portfolio-overlay\">\r\n                <div class=\"portfolio-cat\">Vloeren</div>\r\n                <div class=\"portfolio-name\">Luxe woonkamer</div>\r\n              </div>\r\n              <a href=\"#\" class=\"portfolio-link\">\r\n                <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\" /></svg>\r\n              </a>\r\n            </div>\r\n            <!-- Item 6 — CTA -->\r\n            <div\r\n              class=\"portfolio-item\"\r\n              style=\"\r\n                background: var(--cream);\r\n                display: flex;\r\n                align-items: center;\r\n                justify-content: center;\r\n                flex-direction: column;\r\n                gap: 16px;\r\n                padding: 40px;\r\n                aspect-ratio: 4/3;\r\n              \"\r\n            >\r\n              <span style=\"font-size: 13px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--brown)\">Bekijk al het werk</span>\r\n              <h3 style=\"font-family: 'Playfair Display', serif; font-size: 24px; color: var(--dark); text-align: center\">Ontdek ons volledige portfolio</h3>\r\n              <a href=\"#\" class=\"btn-outline\" style=\"margin-top: 8px\">Alles bekijken</a>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </section>\r\n\r\n      <!-- ============================================================\r\n         CLIENTS / LOGOS\r\n    ============================================================ -->\r\n      <section class=\"clients-section\" aria-label=\"Onze klanten\">\r\n        <div style=\"overflow: hidden\">\r\n          <div class=\"clients-track\">\r\n            <!-- Logos duplicated for infinite scroll -->\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl12-copyright.png\" alt=\"Client 1\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl13-copyright.png\" alt=\"Client 2\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl14-copyright.png\" alt=\"Client 3\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl15-copyright.png\" alt=\"Client 4\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl16-copyright.png\" alt=\"Client 5\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl17-copyright.png\" alt=\"Client 6\" loading=\"lazy\" />\r\n            <!-- Duplicate set -->\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl12-copyright.png\" alt=\"Client 1\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl13-copyright.png\" alt=\"Client 2\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl14-copyright.png\" alt=\"Client 3\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl15-copyright.png\" alt=\"Client 4\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl16-copyright.png\" alt=\"Client 5\" loading=\"lazy\" />\r\n            <img class=\"client-logo\" src=\"https://cobble.themerex.net/wp-content/uploads/2023/09/clcl17-copyright.png\" alt=\"Client 6\" loading=\"lazy\" />\r\n          </div>\r\n        </div>\r\n      </section>\r\n\r\n      <!-- ============================================================\r\n         QUALITY & EXPERTISE\r\n    ============================================================ -->\r\n      <section class=\"quality-section\">\r\n        <div class=\"container\">\r\n          <div class=\"quality-layout\">\r\n            <div class=\"quality-images\">\r\n              <img\r\n                class=\"q-img-1\"\r\n                src=\"https://cobble.themerex.net/wp-content/uploads/elementor/thumbs/image2-copyright-qevadbk8qded2g8y5j8ix1mb1lf0x2vd2gjf26bv74.jpg\"\r\n                alt=\"Vloeren quality\"\r\n                loading=\"lazy\"\r\n              />\r\n              <img\r\n                class=\"q-img-2\"\r\n                src=\"https://cobble.themerex.net/wp-content/uploads/elementor/thumbs/image3-copyright-qevadbka2m260owebtmfjpy3lme78duvw5qy1wbmho.jpg\"\r\n                alt=\"Vloeren expertise\"\r\n                loading=\"lazy\"\r\n              />\r\n              <div class=\"experience-badge\">\r\n                <div class=\"num\">18+</div>\r\n                <div class=\"txt\">Jaren<br />ervaring</div>\r\n              </div>\r\n            </div>\r\n            <div class=\"quality-content\">\r\n              <span class=\"section-label\">Kwaliteit en expertise</span>\r\n              <h2 class=\"section-title\">Vertrouw uw vloeren toe aan professionals. Wij doen de rest!</h2>\r\n              <div class=\"divider\"></div>\r\n              <p class=\"quality-desc\">\r\n                Met jarenlange ervaring, duurzame materialen en een nauwkeurige werkwijze zorgen wij voor vloeren die sterk, stijlvol en comfortabel zijn.\r\n              </p>\r\n              <div class=\"quality-features\">\r\n                <div class=\"qf-item\">\r\n                  <div class=\"qf-icon\">\r\n                    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                      <path d=\"M12 2L2 7l10 5 10-5-10-5z\" />\r\n                      <path d=\"M2 17l10 5 10-5\" />\r\n                      <path d=\"M2 12l10 5 10-5\" />\r\n                    </svg>\r\n                  </div>\r\n                  <div class=\"qf-text\">\r\n                    <h5>Premium hout</h5>\r\n                    <p>Afkomstig uit gecertificeerde duurzame bossen wereldwijd.</p>\r\n                  </div>\r\n                </div>\r\n                <div class=\"qf-item\">\r\n                  <div class=\"qf-icon\">\r\n                    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                      <path d=\"M9 11l3 3L22 4\" />\r\n                      <path d=\"M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11\" />\r\n                    </svg>\r\n                  </div>\r\n                  <div class=\"qf-text\">\r\n                    <h5>Gecertificeerde kwaliteit</h5>\r\n                    <p>Elk project voldoet aan strenge kwaliteitsnormen.</p>\r\n                  </div>\r\n                </div>\r\n                <div class=\"qf-item\">\r\n                  <div class=\"qf-icon\">\r\n                    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                      <circle cx=\"12\" cy=\"12\" r=\"10\" />\r\n                      <polyline points=\"12 6 12 12 16 14\" />\r\n                    </svg>\r\n                  </div>\r\n                  <div class=\"qf-text\">\r\n                    <h5>Snelle oplevering</h5>\r\n                    <p>Projecten worden op tijd afgerond met minimale overlast.</p>\r\n                  </div>\r\n                </div>\r\n                <div class=\"qf-item\">\r\n                  <div class=\"qf-icon\">\r\n                    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                      <path\r\n                        d=\"M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.67 19.79 19.79 0 01.1 4.04 2 2 0 012.08 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 9.91a16 16 0 006.18 6.18l1.27-1.35a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z\"\r\n                      />\r\n                    </svg>\r\n                  </div>\r\n                  <div class=\"qf-text\">\r\n                    <h5>24/7 ondersteuning</h5>\r\n                    <p>Ons team staat altijd klaar om uw vragen te beantwoorden.</p>\r\n                  </div>\r\n                </div>\r\n              </div>\r\n              <a href=\"#\" class=\"btn-talk\" style=\"display: inline-block; margin-top: 8px\">Vraag een gratis offerte aan</a>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </section>\r\n\r\n      <!-- ============================================================\r\n         BLOG\r\n    ============================================================ -->\r\n      <section class=\"blog-section\" id=\"blog\">\r\n        <div class=\"container\">\r\n          <div class=\"blog-header\">\r\n            <div>\r\n              <span class=\"section-label\">Onze blog</span>\r\n              <h2 class=\"section-title\">Laatste nieuws</h2>\r\n            </div>\r\n            <a href=\"#\" class=\"btn-link\">Lees meer</a>\r\n          </div>\r\n          <div class=\"blog-grid\">\r\n            <article class=\"blog-card\">\r\n              <div class=\"blog-card-img\">\r\n                <img\r\n                  src=\"https://cobble.themerex.net/wp-content/uploads/2023/06/post17-copyright-840x621.jpg\"\r\n                  alt=\"Vloerservice voor binnen en buiten\"\r\n                  loading=\"lazy\"\r\n                />\r\n              </div>\r\n              <div class=\"blog-card-body\">\r\n                <div class=\"blog-meta\">\r\n                  <span class=\"cat\">Vloeren</span>\r\n                  <time>3 jun 2023</time>\r\n                </div>\r\n                <h4><a href=\"#\">Vloerservice voor binnen en buiten in uw regio</a></h4>\r\n                <a href=\"#\" class=\"blog-read\">Lees artikel</a>\r\n              </div>\r\n            </article>\r\n            <article class=\"blog-card\">\r\n              <div class=\"blog-card-img\">\r\n                <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/06/post18-copyright-840x796.jpg\" alt=\"Beste linoleum in 2023\" loading=\"lazy\" />\r\n              </div>\r\n              <div class=\"blog-card-body\">\r\n                <div class=\"blog-meta\">\r\n                  <span class=\"cat\">Vloeren</span>\r\n                  <time>24 mei 2023</time>\r\n                </div>\r\n                <h4><a href=\"#\">Hoe kiest u het beste linoleum in 2023?</a></h4>\r\n                <a href=\"#\" class=\"blog-read\">Lees artikel</a>\r\n              </div>\r\n            </article>\r\n            <article class=\"blog-card\">\r\n              <div class=\"blog-card-img\">\r\n                <img\r\n                  src=\"https://cobble.themerex.net/wp-content/uploads/2023/06/post19-copyright-840x709.jpg\"\r\n                  alt=\"Natuurlijke vloerpanelen versus eco bekleding\"\r\n                  loading=\"lazy\"\r\n                />\r\n              </div>\r\n              <div class=\"blog-card-body\">\r\n                <div class=\"blog-meta\">\r\n                  <span class=\"cat\">Vloeren</span>\r\n                  <time>24 mei 2023</time>\r\n                </div>\r\n                <h4><a href=\"#\">Natuurlijke vloerpanelen versus eco- en vegan bekleding</a></h4>\r\n                <a href=\"#\" class=\"blog-read\">Lees artikel</a>\r\n              </div>\r\n            </article>\r\n          </div>\r\n        </div>\r\n      </section>\r\n\r\n      <!-- ============================================================\r\n         INSTAGRAM\r\n    ============================================================ -->\r\n      <section class=\"insta-section\">\r\n        <div class=\"insta-header\">\r\n          <div class=\"insta-handle\">\r\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" width=\"18\" height=\"18\">\r\n              <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" />\r\n              <circle cx=\"12\" cy=\"12\" r=\"5\" />\r\n              <circle cx=\"17.5\" cy=\"6.5\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\" />\r\n            </svg>\r\n            @themerex_net\r\n          </div>\r\n          <h2 class=\"section-title\" style=\"text-align: center\">Volg ons op Instagram</h2>\r\n        </div>\r\n        <div class=\"insta-grid\">\r\n          <div class=\"insta-item\">\r\n            <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/08/insta1-copyright-370x370.jpg\" alt=\"Instagram 1\" loading=\"lazy\" />\r\n            <div class=\"insta-overlay\">\r\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" />\r\n                <circle cx=\"12\" cy=\"12\" r=\"5\" />\r\n              </svg>\r\n              <span>5,025 vind-ik-leuks</span>\r\n            </div>\r\n          </div>\r\n          <div class=\"insta-item\">\r\n            <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/08/insta2-copyright-370x370.jpg\" alt=\"Instagram 2\" loading=\"lazy\" />\r\n            <div class=\"insta-overlay\">\r\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" />\r\n                <circle cx=\"12\" cy=\"12\" r=\"5\" />\r\n              </svg>\r\n              <span>8,858 vind-ik-leuks</span>\r\n            </div>\r\n          </div>\r\n          <div class=\"insta-item\">\r\n            <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/08/insta3-copyright-370x370.jpg\" alt=\"Instagram 3\" loading=\"lazy\" />\r\n            <div class=\"insta-overlay\">\r\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" />\r\n                <circle cx=\"12\" cy=\"12\" r=\"5\" />\r\n              </svg>\r\n              <span>98,100 vind-ik-leuks</span>\r\n            </div>\r\n          </div>\r\n          <div class=\"insta-item\">\r\n            <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/08/insta4-copyright-370x370.jpg\" alt=\"Instagram 4\" loading=\"lazy\" />\r\n            <div class=\"insta-overlay\">\r\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" />\r\n                <circle cx=\"12\" cy=\"12\" r=\"5\" />\r\n              </svg>\r\n              <span>2,799 vind-ik-leuks</span>\r\n            </div>\r\n          </div>\r\n          <div class=\"insta-item\">\r\n            <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/08/insta5-copyright-370x370.jpg\" alt=\"Instagram 5\" loading=\"lazy\" />\r\n            <div class=\"insta-overlay\">\r\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" />\r\n                <circle cx=\"12\" cy=\"12\" r=\"5\" />\r\n              </svg>\r\n              <span>6,339 vind-ik-leuks</span>\r\n            </div>\r\n          </div>\r\n          <div class=\"insta-item\">\r\n            <img src=\"https://cobble.themerex.net/wp-content/uploads/2023/08/insta6-copyright-370x370.jpg\" alt=\"Instagram 6\" loading=\"lazy\" />\r\n            <div class=\"insta-overlay\">\r\n              <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\">\r\n                <rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" />\r\n                <circle cx=\"12\" cy=\"12\" r=\"5\" />\r\n              </svg>\r\n              <span>1,542 vind-ik-leuks</span>\r\n            </div>\r\n          </div>\r\n        </div>\r\n      </section>",
+  styles: page1Styles,
+  html: page1Html,
 };

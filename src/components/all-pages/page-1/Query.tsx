@@ -183,7 +183,7 @@ const QueryPage1 = ({ data }: Section1Props) => {
   }, [isModalOpen]);
 
   return (
-    <div className="page1-cobble" ref={pageRef}>
+    <div className="page1-tecbuzz-tobble" ref={pageRef}>
       <style dangerouslySetInnerHTML={{ __html: pageData.styles }} />
       <main id="content" dangerouslySetInnerHTML={{ __html: pageData.html }} />
 

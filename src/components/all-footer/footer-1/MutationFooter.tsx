@@ -85,7 +85,7 @@ export interface IFooter1Data {
 const defaultDataFooter1: IFooter1Data = {
   brandName: 'LAND-VAN-VLOEREN',
   tagline: 'Wij zijn een premium vloerenbedrijf met meer dan 18 jaar ervaring in mooie, duurzame en milieubewuste vloeroplossingen.',
-  logoUrl: 'https://cobble.themerex.net/wp-content/uploads/2023/08/logo-brown-inverse.png',
+  logoUrl: '',
   logoWidth: 160,
   contactInfo: { address: '123 Wood Street, Floor City, CA 90210', phone: '+1 (800) 555-0199', email: 'info@website.com' },
   quickLinks: [
@@ -115,8 +115,8 @@ const defaultDataFooter1: IFooter1Data = {
     { id: 4, platform: 'Instagram', link: '#' },
   ],
   copyrightText: 'LAND-VAN-VLOEREN. Alle rechten voorbehouden.',
-  designerName: 'ThemeRex',
-  designerLink: 'https://themerex.net/',
+  designerName: 'TecBuzz',
+  designerLink: 'https://www.tecbuzz.bd',
 };
 
 const ASPECT_RATIOS = [
